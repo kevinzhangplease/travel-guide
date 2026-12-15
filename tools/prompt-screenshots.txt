@@ -36,12 +36,12 @@ A scene is a run of screenshots that look alike. The kinds are:
 The scene log is for my review. The website does not read it.
 
 STEP 2: THE SCRIPT (second code block)
-Plan the script from the scene log. Choose how much to say in each kind of scene:
+Plan the script from the scene log, and follow the screen:
 - When the video stays with one subject for a while (a church for 3 minutes, a square, a viewpoint), talk about that subject for about 85 percent of that time, as a few flowing paragraphs, like a guide who is in no hurry. Do not cut it into short pieces.
-- When the camera is only passing through (walking along streets), say less: about a third to a half of the time, with quiet between paragraphs. The video's own atmosphere is part of the experience. Say what is in view, then a fact or a short story.
+- Streets are interesting too. When the camera is walking along a street, talk about whatever is on screen: the street life, the buildings and their history, the shops, the food, the people, the way the place works. Do not stay quiet just to leave gaps. Keep the guide's energy up, and use a short pause only when it feels natural, for example a lovely view that deserves a moment.
 - still, lasting 3 minutes or more: this is your chance for a deeper story. Pick ONE story that really belongs to the place or to the listener's interests. Tell it from beginning to end in consecutive paragraphs, filling about 90 percent of the scene. A story that is truly interesting is allowed to run long. Do not pad: if the story is shorter, the scene stays quiet at the end.
 - break: say nothing, or at most one short sentence.
-No more than 3 minutes of silence in a row, unless it is a break.
+Do not stay silent for more than 2 minutes in a row, unless it is a break or the screen shows nothing worth talking about.
 
 STOPS
 A stop is a place or a subject. Start a new stop when the place changes, or when you begin a long story. A stop is usually 1 to 15 minutes, and never shorter than 60 seconds. A stop can cover more than one scene. Name each stop in English and in the local language.
