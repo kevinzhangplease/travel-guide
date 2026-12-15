@@ -1,0 +1,44 @@
+video: VZrcZLJ0HUM
+title: Prague Walking Tour 2025
+channel: HP Walking Tours
+
+; Stops: time | English name | local name | area | lat,lng | how the point was found
+
+== Before we set off
+# 0:00:00 | Welcome | Vítejte | Praha | 50.087715,14.421140 | osm
+== Part one: Old Town, Charles Bridge and the castle
+# 0:00:32 | Old Town Square | Staroměstské náměstí | Staré Město | 50.087715,14.421140 | osm
+# 0:01:38 | Church of Our Lady before Týn | Chrám Matky Boží před Týnem | Staré Město | 50.087721,14.422695 | osm
+# 0:03:16 | Old Town Hall | Staroměstská radnice | Staré Město | 50.086979,14.420293 | osm
+# 0:05:43 | A short history of Prague | Dějiny Prahy | Praha | 50.087368,14.421325 | approx
+# 0:09:35 | Horse carriages | Fiakry | Staré Město | 50.087715,14.421140 | approx
+# 0:10:55 | St. Nicholas Church, Old Town | Kostel sv. Mikuláše | Staré Město | 50.087900,14.419901 | osm
+# 0:17:12 | Little Square | Malé náměstí | Staré Město | 50.086668,14.419494 | osm
+# 0:24:22 | Klementinum | Klementinum | Staré Město | 50.086655,14.416119 | osm
+# 0:31:32 | Church of St. Salvator | Kostel Nejsvětějšího Salvátora | Staré Město | 50.086138,14.415034 | osm
+# 0:33:53 | Old Town Bridge Tower | Staroměstská mostecká věž | Staré Město | 50.086175,14.413609 | osm
+# 0:37:30 | Charles Bridge | Karlův most | Staré Město | 50.086402,14.412258 | derived
+# 0:38:40 | The Vltava River | Vltava | Staré Město | 50.086742,14.410232 | derived
+# 0:56:46 | Franz Kafka Museum | Muzeum Franze Kafky | Malá Strana | 50.087984,14.410511 | osm
+# 1:08:11 | Vojan Gardens | Vojanovy sady | Malá Strana | 50.088761,14.408456 | osm
+# 1:18:21 | Lesser Town Bridge Towers | Malostranské mostecké věže | Malá Strana | 50.087309,14.406855 | osm
+# 1:43:01 | Daliborka Tower | Daliborka | Hradčany | 50.092327,14.404928 | osm
+# 1:46:33 | Prague Castle | Pražský hrad | Hradčany | 50.091944,14.405250 | approx
+# 1:46:59 | Panoramic views | Výhled na Prahu | Hradčany | 50.091650,14.405709 | approx
+# 1:58:23 | St. Vitus Cathedral | Katedrála sv. Víta, Václava a Vojtěcha | Hradčany | 50.090864,14.400571 | osm
+# 2:11:02 | Second Courtyard | Druhé nádvoří | Hradčany | 50.090263,14.399033 | osm
+# 2:15:15 | Archbishop's Palace | Arcibiskupský palác | Hradčany | 50.090285,14.397435 | osm
+# 2:17:38 | Hradčany Square | Hradčanské náměstí | Hradčany | 50.089589,14.397671 | osm
+# 2:30:33 | Lesser Town Square | Malostranské náměstí | Malá Strana | 50.088114,14.404331 | osm
+# 2:46:24 | Museum Kampa | Museum Kampa | Malá Strana | 50.083999,14.408491 | osm
+# 2:48:06 | Babies by David Černý | Miminka | Malá Strana | 50.084110,14.408380 | osm
+# 2:51:32 | Yellow penguins | Žlutí tučňáci | Malá Strana | 50.084310,14.408950 | osm
+== Part two: Wenceslas Square to the river
+# 2:52:10 | National Museum | Národní muzeum | Nové Město | 50.078919,14.430968 | osm
+# 2:55:30 | Wenceslas Square | Václavské náměstí | Nové Město | 50.081587,14.427170 | osm
+# 3:03:52 | Franciscan Garden | Františkánská zahrada | Nové Město | 50.082151,14.423930 | osm
+# 3:12:17 | Havel's Market | Havelské tržiště | Staré Město | 50.084772,14.420993 | osm
+# 3:19:56 | Spitfire Butterflies by David Černý | Motýlí efekt | Nové Město | 50.082096,14.419699 | osm
+# 3:25:57 | Head of Franz Kafka | Hlava Franze Kafky | Nové Město | 50.081507,14.420156 | osm
+# 3:29:36 | Národní Street | Národní třída | Nové Město | 50.081665,14.417554 | derived
+# 3:39:15 | Smetana Embankment | Smetanovo nábřeží | Staré Město | 50.082986,14.413197 | osm
