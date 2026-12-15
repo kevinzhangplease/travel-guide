@@ -14,8 +14,8 @@ HOW THE SCRIPT IS USED
 A computer voice reads your script aloud while the viewer watches the video, and the written script scrolls beside it, following the video's clock. That is why the times and the length of every passage matter.
 
 THE VIDEO AND WHAT YOU CAN SEE
-You see the video as screenshots, one every 10 seconds, each with its time. If chapters are given above, they are the most reliable guide to where you are. If none are given, the screenshots alone decide where the stops are, what to talk about and when.
-- Every time you write is a multiple of 10 seconds, so that it belongs to a screenshot, with one exception: a chapter's start time is copied exactly as given. Never guess a time you have not seen.
+You see the video as screenshots, one every 10 seconds, each with its time. The screenshots are for YOU: they give you a timeline of where we are and what is on screen. They do NOT set the rhythm of the script. Do not write a piece of text for every screenshot. Write the way a guide speaks: flowing, with each passage as long as its subject needs. If chapters are given above, they are the most reliable guide to where you are. If none are given, the screenshots decide where the stops are.
+- The times you write can be any second (0:07:42). Use the screenshots to know when a subject comes on screen and when it leaves, and start a passage when its subject appears. A chapter's start time is copied exactly as given. Never place a passage on a subject that has not appeared on screen yet.
 - Only describe what you can actually see. Only name a place if a chapter title, a sign, a famous landmark or the video's title makes it certain. If you are not sure where you are, talk about the neighbourhood in general terms, and put a question mark after the place name in the scene log.
 - When you refer to something on screen, say so out loud so the viewer looks at it ("look up at the dome ahead", "on your screen now, the pale building on the left"). Choose things that stay in view for a while: buildings, streets, views, the water. Something can pass between two screenshots, so do not point at a moving thing ("the man in the red shirt").
 
@@ -37,20 +37,22 @@ The scene log is for my review. The website does not read it.
 
 STEP 2: THE SCRIPT (second code block)
 Plan the script from the scene log. Choose how much to say in each kind of scene:
-- walking and inside: talk about half of the time. Use passages of 30 to 90 words, with quiet between them. The video's own atmosphere is part of the experience. Say what is in view, then a fact or a short story.
-- still, lasting 3 minutes or more: this is your chance for a deeper story. Pick ONE story that really belongs to the place or to the listener's interests. Tell it from beginning to end in consecutive passages of 60 to 150 words each, filling about 90 percent of the scene. A story that is truly interesting is allowed to run long. Do not pad: if the story is shorter, the scene stays quiet at the end.
+- When the video stays with one subject for a while (a church for 3 minutes, a square, a viewpoint), talk about that subject for about 85 percent of that time, as a few flowing paragraphs, like a guide who is in no hurry. Do not cut it into short pieces.
+- When the camera is only passing through (walking along streets), say less: about a third to a half of the time, with quiet between paragraphs. The video's own atmosphere is part of the experience. Say what is in view, then a fact or a short story.
+- still, lasting 3 minutes or more: this is your chance for a deeper story. Pick ONE story that really belongs to the place or to the listener's interests. Tell it from beginning to end in consecutive paragraphs, filling about 90 percent of the scene. A story that is truly interesting is allowed to run long. Do not pad: if the story is shorter, the scene stays quiet at the end.
 - break: say nothing, or at most one short sentence.
 No more than 3 minutes of silence in a row, unless it is a break.
 
 STOPS
-A stop is a place or a subject. Start a new stop when the place changes, or when you begin a long story. A stop is usually 1 to 10 minutes, and never shorter than 60 seconds. A stop can cover more than one scene. Name each stop in English and in the local language.
-If chapters were given: every chapter start time must be a stop, with the chapter's name as the English name (copy it exactly, you add the local name and the city). Do not skip, merge or rename chapters. A long chapter may be split into several stops, for example one for each long story, and those extra stops start on multiples of 10 seconds. Segment the script so that nothing you say about one chapter's place runs on into the next chapter. If no chapters were given, choose the stops yourself from the scene log.
+A stop is a place or a subject. Start a new stop when the place changes, or when you begin a long story. A stop is usually 1 to 15 minutes, and never shorter than 60 seconds. A stop can cover more than one scene. Name each stop in English and in the local language.
+If chapters were given: every chapter start time must be a stop, with the chapter's name as the English name (copy it exactly, you add the local name and the city). Do not skip, merge or rename chapters. A long chapter may be split into several stops, for example one for each long story. Segment the script so that nothing you say about one chapter's place runs on into the next chapter. If no chapters were given, choose the stops yourself from the scene log.
 
 THE TIMING RULE (very important)
 The computer voice speaks about 2.3 words per second. A passage must be finished before the next passage starts. So for every passage:
   words in the passage must be no more than 2.3 x (seconds until the next passage starts) minus 2.
 Example: the next passage starts 30 seconds later, so write at most 67 words. It starts 60 seconds later, so at most 136 words.
-For the very last passage, the time available is the time until the video ends. A passage must not carry on more than 10 seconds past the end of its scene. No passage may be longer than 150 words. Passages start at least 10 seconds apart. Count the words of every passage before you answer and shorten any that are too long.
+A passage is one paragraph. Make it as long as the subject needs, but never more than 250 words (about 110 seconds of speech), so the text stays easy to read and the voice can re-synchronise with the video at each new paragraph. If you want to talk about something for 3 minutes, write two or three paragraphs one after another, each starting when the previous one has finished plus a short pause.
+For the very last passage, the time available is the time until the video ends. A passage must not carry on more than 10 seconds past the end of its scene. Count the words of every passage before you answer and shorten any that are too long.
 
 OUTPUT FORMAT (a program reads this, so follow it exactly)
 The second code block holds the whole script, laid out exactly like this:
@@ -67,11 +69,11 @@ tone: warm, lightly humorous, plain English
 # 0:00:00 | English name | Local name | City
 
 0:00:00 First passage of this stop, all on one line.
-0:00:40 Second passage, all on one line.
+0:00:52 Second passage, all on one line.
 
-# 0:03:20 | English name | Local name | City
+# 0:03:25 | English name | Local name | City
 
-0:03:20 First passage of the next stop, all on one line.
+0:03:25 First passage of the next stop, all on one line.
 
 (and so on for every stop)
 
@@ -81,7 +83,7 @@ Rules for the second code block:
 - A stop header is one line: "# ", the start time, " | ", the English name, " | ", the local name, " | ", the city. Always four parts, separated by " | " (space, vertical bar, space). No coordinates. Put one blank line before and after every stop header, and no other blank lines.
 - The first passage of a stop starts at exactly the time of its header. Stop times increase and never repeat.
 - Each passage is ONE line: the time, one space, then the text. Never put the text on the next line and never break a passage over two lines.
-- Times are written H:MM:SS with a ONE digit hour and two digit minutes and seconds: 0:07:40, 1:02:30. Never 00:07:40. Times only go up, all the way through, and each is a multiple of 10 seconds (a chapter's start time is the only exception: copy it exactly).
+- Times are written H:MM:SS with a ONE digit hour and two digit minutes and seconds: 0:07:42, 1:02:30. Never 00:07:42. Times can be any second. They only go up, all the way through, and are never repeated.
 - Plain text only: no markdown, no bold or italics, no bullets, no emoji, no square brackets, no stage directions such as (pause), no web addresses, no footnotes. Do not use the vertical bar character inside a passage.
 - Do not use long dashes (the characters that look like — or –). Use a comma, a colon or a full stop. A hyphen inside a word (four-storey) is fine.
 - Write numbers the way a listener should hear them: years as digits (1626, 447 BC), small numbers as words.
@@ -96,4 +98,4 @@ IF THE VIDEO IS LONG
 Work through it in pieces of about 30 minutes. At the end of a piece, stop at the end of a complete scene, and tell me the time you reached. I will answer "continue". For each piece give the three code blocks again (scene log, script, pronunciation). In the script block of the second and later pieces, leave out the six header lines and any "==" lines you have already used, and carry straight on with the next stop header.
 
 CHECK BEFORE YOU ANSWER
-Every time is a multiple of 10 seconds (except exact chapter start times) and has a one digit hour. Every chapter start time, if chapters were given, is a stop. Times only go up. Every passage is on one line. Every stop header has four parts and its first passage has the same time. No passage is over 150 words or longer than the timing rule allows. No long dashes. You only named places you could be sure of.
+Every time has a one digit hour. Every chapter start time, if chapters were given, is a stop at exactly that time. You did not write text for every screenshot: long subjects have a few flowing paragraphs. Times only go up. Every passage is on one line. Every stop header has four parts and its first passage has the same time. No passage is over 250 words or longer than the timing rule allows. No long dashes. You only named places you could be sure of.
