@@ -295,7 +295,7 @@ function tileLayer(){
   MAP.tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(MAP.m);
 }
 function initMap(){
-  if(!window.L){$('map').hidden=true;$('guide').classList.add('nomap');return}
+  if(!window.L||!stops.some(s=>s.ll)){$('map').hidden=true;$('guide').classList.add('nomap');return} // no Leaflet, or a tour with no coordinates yet: no map
   MAP.m=L.map('map',{zoomControl:true,attributionControl:true,scrollWheelZoom:false,zoomSnap:.25,center:stops.find(s=>s.ll)?.ll||[0,0],zoom:17});
   MAP.m.attributionControl.setPrefix('Walking routes: FOSSGIS');
   MAP.layer=L.layerGroup().addTo(MAP.m);tileLayer();MAP.dark.addEventListener?.('change',tileLayer);

@@ -1,0 +1,30 @@
+video: uOJkVLwnCNI
+title: Rome, Italy Walking Tour - 4K60fps with Captions - Prowalk Tours
+channel: Prowalk Tours
+end: 3:50:43
+city: Roma
+country: Italia
+district: Roma
+lang: it
+farewell: Arrivederci
+headline: Rome, with a guide in your ear
+blurb: A walk through the centre of Rome, starting at the Spanish Steps. This is a test tour: the guide covers the first half hour, up to the Trevi Fountain.
+
+== The Spanish Steps
+# 0:00:00 | Route overview | Il percorso | Roma
+# 0:01:30 | Piazza di Spagna | Piazza di Spagna | Roma
+# 0:03:30 | Climbing the Spanish Steps | Scalinata di Trinità dei Monti | Roma
+# 0:06:30 | Trinità dei Monti | Trinità dei Monti | Roma
+# 0:09:30 | Inside the church | Interno della chiesa | Roma
+# 0:11:30 | The upper terrace | La terrazza | Roma
+# 0:12:30 | Back down the steps | La discesa | Roma
+# 0:14:30 | Back in the piazza | Ritorno in piazza | Roma
+
+== Towards the Trevi Fountain
+# 0:15:30 | Piazza Mignanelli | Piazza Mignanelli | Roma
+# 0:17:00 | Via di Propaganda | Via di Propaganda | Roma
+# 0:19:00 | Sant'Andrea delle Fratte | Sant'Andrea delle Fratte | Roma
+# 0:24:00 | Via del Nazareno and Via del Pozzetto | Via del Nazareno e Via del Pozzetto | Roma
+# 0:26:30 | Via del Tritone | Via del Tritone | Roma
+# 0:27:00 | Via della Stamperia | Via della Stamperia | Roma
+# 0:28:30 | Trevi Fountain | Fontana di Trevi | Roma
