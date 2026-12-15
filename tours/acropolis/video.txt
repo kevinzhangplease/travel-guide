@@ -12,6 +12,31 @@ blurb: A walk from the Theatre of Dionysus up to the Parthenon and the views ove
 
 ; How an English computer voice should say the local words. The screen keeps the real spelling.
 ; Format: say: "written" > "spoken". Earlier lines win, so put longer names before short ones.
+say: "Aeschylus" > "Ee-skuh-lus"
+say: "Sophocles" > "Sof-oh-kleez"
+say: "Euripides" > "Yoo-rip-ih-deez"
+say: "Aristophanes" > "Ar-is-tof-uh-neez"
+say: "Dionysus" > "Dy-oh-ny-sus"
+say: "Dionysia" > "Dy-oh-niz-ee-uh"
+say: "Cleisthenes" > "Klyss-thuh-neez"
+say: "Salamis" > "Sal-uh-mis"
+say: "Pericles" > "Per-ih-kleez"
+say: "Thucydides" > "Thoo-sid-ih-deez"
+say: "Peloponnesian" > "Pel-oh-puh-nee-zhun"
+say: "Herodes Atticus" > "Heh-roh-deez At-ih-kus"
+say: "Regilla" > "Reh-jil-uh"
+say: "Propylaea" > "Prop-ih-lee-uh"
+say: "Mnesicles" > "Nes-ih-kleez"
+say: "Athena Nike" > "Uh-thee-nuh Ny-kee"
+say: "Mycenaean" > "My-suh-nee-un"
+say: "Parthenon" > "Par-thuh-non"
+say: "Ictinus" > "Ik-ty-nus"
+say: "Callicrates" > "Kuh-lik-ruh-teez"
+say: "Phidias" > "Fid-ee-us"
+say: "Erechtheion" > "Eh-rek-thee-on"
+say: "Caryatids" > "Kar-ee-at-idz"
+say: "Lycabettus" > "Ly-kuh-bet-us"
+say: "Philopappos" > "Fil-oh-pap-os"
 
 ; Stops: time | English name | local name | area | lat,lng | how the point was found
 ; end: is the video's total length (it was read from the player, 2825 seconds). It gives the last stop a real end time.

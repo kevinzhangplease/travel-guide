@@ -18,6 +18,13 @@ AIM = 0.90         # aim to fill this share of the usable time, so a slower voic
 def secs(t): return sum(int(x) * m for x, m in zip(t.split(':'), (3600, 60, 1)))
 def clock(s): return f'{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}'
 
+def budget(dur):
+    """Word budget for a stop that lasts dur seconds: (target, lowest acceptable, highest acceptable, hard maximum)."""
+    usable = dur - LEAD - TAIL
+    cap = math.floor(usable * WPS * 0.97)
+    target = round(usable * AIM * WPS)
+    return target, round(target * 0.93), min(round(target * 1.07), cap), cap
+
 def read_pack(path):
     meta, stops = {}, []
     for line in open(path, encoding='utf-8').read().splitlines():
@@ -107,9 +114,7 @@ def main():
         nxt = stops[i + 1]['t'] if i + 1 < len(stops) else end
         dur = nxt - s['t']; usable = dur - LEAD - TAIL
         if usable < 10: sys.exit(f"Stop {s['name']} is only {dur} s long: too short to write for.")
-        cap = math.floor(usable * WPS * 0.97)
-        target = round(usable * AIM * WPS)
-        lo, hi = round(target * 0.93), min(round(target * 1.07), cap)
+        target, lo, hi, cap = budget(dur)
         total_words += target
         b = [f'STOP {i + 1} of {len(stops)}', f'  Header line: # {s["time"]} | {s["name"]}',
              f'  Time slot: {s["time"]} to {clock(nxt)} ({dur // 60} min {dur % 60} s, {dur} seconds)',
