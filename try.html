@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Try a script</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b5121b'/><circle cx='17.4' cy='6.2' r='2.7' fill='%23fff'/><path d='M16.6 10.8 15 18.6 M16.4 11.4 19.2 15 20.4 18.6 M16.4 11.4 13.6 14.8 12.8 18.4 M15 18.6 17 22.8 18.6 27.4 M15 18.6 13.2 23 10.8 27' fill='none' stroke='%23fff' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Yrsa:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--red:#b5121b;--blue:#17439b;--amber:light-dark(#8a5a00,#f0c060);
+--bg:light-dark(#fff,#19181a);--ink:light-dark(#1b1a1d,#f0eeec);--dim:light-dark(#66616a,#a49ea7);--line:light-dark(#dddadf,#39363c);--card:light-dark(#f6f5f7,#232126);--link:light-dark(#17439b,#9dbbff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+:focus-visible{outline:3px solid #7fa8ff;outline-offset:2px}
+main{max-width:960px;margin:0 auto;padding:clamp(24px,5vw,56px) 20px 80px}
+a{color:var(--link)}
+.plate svg{width:1.1em;height:1.1em;flex:none;margin:-.1em 0 0 -.25em}
+.plate{display:inline-block;background:var(--red);color:#fff;border-radius:7px;padding:4px;box-shadow:0 2px 5px #0005}
+.plate h1{display:flex;align-items:center;gap:10px;margin:0;border:2px solid #fff;border-radius:4px;padding:8px 20px 5px;font:600 clamp(24px,5vw,36px)/1.05 Yrsa,Georgia,serif;text-transform:uppercase;letter-spacing:.035em}
+.lead{color:var(--dim);max-width:62ch;margin:16px 0 28px}
+h2{font:600 24px/1.2 Yrsa,Georgia,serif;margin:34px 0 10px}
+label{display:block;font-weight:600;margin:0 0 6px}
+label span{font-weight:400;color:var(--dim);font-size:14px}
+textarea,input{width:100%;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px 12px}
+textarea{min-height:260px;resize:vertical}
+#out{min-height:220px;background:var(--card)}
+input{font-family:inherit;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:500 15px "Libre Franklin",sans-serif;cursor:pointer}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.sum{display:flex;flex-wrap:wrap;gap:8px 22px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0}
+.sum b{font-weight:600}
+ul.issues{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+ul.issues li{padding:8px 12px;border-radius:6px;border-left:4px solid var(--line);background:var(--card);font-size:15px}
+ul.issues li.err{border-left-color:var(--red)}
+ul.issues li.warn{border-left-color:var(--amber)}
+ul.issues li b{font-weight:600}
+details{margin-top:12px}
+details pre{white-space:pre-wrap;font-size:13px;background:var(--card);border-radius:6px;padding:10px 12px;max-height:240px;overflow:auto}
+.steps{padding-left:22px}
+.steps li{margin-bottom:6px}
+.dim{color:var(--dim)}
+code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+  <div class="plate"><h1><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="17.4" cy="6.2" r="2.7" fill="#fff"/><path d="M16.6 10.8 15 18.6 M16.4 11.4 19.2 15 20.4 18.6 M16.4 11.4 13.6 14.8 12.8 18.4 M15 18.6 17 22.8 18.6 27.4 M15 18.6 13.2 23 10.8 27" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Try a script</h1></div>
+  <p class="lead">Paste what Gemini gave you, all of it, even with its chatter around the code blocks. This page tidies it into the format the site reads, checks the timing, and plays it with the video straight away. Nothing is uploaded: it stays in this browser until you publish it. <a href="./">All tours</a></p>
+
+  <label for="raw">1. Gemini's reply <span>(paste piece after piece underneath each other; it keeps what you paste, even if you leave the page)</span></label>
+  <textarea id="raw" spellcheck="false" placeholder="Paste here"></textarea>
+
+  <div class="row" style="align-items:end">
+    <div style="flex:1 1 360px"><label for="vid">2. The video <span>(filled in from the script if Gemini wrote a video line; otherwise paste the YouTube link)</span></label>
+    <input id="vid" placeholder="https://www.youtube.com/watch?v=..."></div>
+  </div>
+
+  <h2>What I found</h2>
+  <div id="sum" class="sum"><span class="dim">Paste a reply above.</span></div>
+  <ul class="issues" id="issues"></ul>
+  <details id="ignoredBox" hidden><summary id="ignoredSum"></summary><pre id="ignored"></pre></details>
+
+  <div class="row">
+    <button class="main" id="play" disabled>Play it with the video</button>
+    <button id="copy" disabled>Copy the tidied script</button>
+    <button id="dl" disabled>Download it as a file</button>
+  </div>
+
+  <h2>The tidied script</h2>
+  <textarea id="out" readonly spellcheck="false"></textarea>
+
+  <h2>Making it a permanent tour</h2>
+  <div id="publish" class="dim">Once the script plays well, it needs to go into the site's files.</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('prague-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('prague-'+k,JSON.stringify(v));return true}catch{return false}}};
+const text=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
+const pad=n=>String(n).padStart(2,'0');
+const clock=t=>`${t/3600|0}:${pad((t%3600)/60|0)}:${pad(t%60)}`;
+const CPS=14.5; // the guide page's speaking speed: characters a second, plus 0.35 s for every sentence
+const HEAD=['for','title','label','stops','video','interests','tone'];
+const T='\\[?(\\d{1,2}:\\d{2}(?::\\d{2})?)\\]?'; // a time, maybe in square brackets, with or without hours
+const RX={
+  head:/^(for|title|label|stops|video|interests|tone)\s*:\s*(.+)$/i,
+  say:/^say\s*:\s*["“](.+?)["”]\s*>\s*["“](.+?)["”]\s*$/i,
+  scene:new RegExp('^(?:scene\\s*:\\s*)?'+T+'\\s*[-–—]\\s*'+T+'\\s*\\|\\s*(.+)$','i'),
+  sceneOther:/^scene\s*:\s*(.+)$/i,
+  part:/^==\s*(.+)$/,
+  stop:new RegExp('^#{1,3}\\s*'+T+'\\s*\\|\\s*(.+)$'),
+  timeOnly:new RegExp('^'+T+'\\s*$'),
+  passage:new RegExp('^'+T+'\\s*(?:[-–—:|]\\s*)?(.+)$'),
+};
+function toSec(t){ // "00:01:30", "0:01:30" or "1:30" -> seconds, or null
+  const p=t.split(':').map(Number);const [h,m,s]=p.length===3?p:[0,...p];
+  return m>59||s>59||[h,m,s].some(isNaN)?null:h*3600+m*60+s;
+}
+const videoId=s=>(String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)||String(s).trim().match(/^([\w-]{11})$/)||[])[1]||'';
+const sentences=s=>s.match(/[^.!?]+[.!?]+["”’)]*\s*/g)||[s];
+const speech=s=>sentences(s).reduce((a,x)=>a+x.length/CPS+.35,0);
+const words=s=>s.split(/\s+/).filter(Boolean).length;
+
+// the video packs the site already has, to borrow the city, language and pronunciation lines
+let PACKS=[];
+text('tours/videos.txt').then(async t=>{
+  for(const f of t.split(/\r?\n/).map(x=>x.trim()).filter(x=>/^[a-z0-9-]+$/.test(x))){
+    try{const v=await text(`tours/${f}/video.txt`);PACKS.push({folder:f,text:v,id:(v.match(/^video:\s*(\S+)/m)||[])[1]||''})}catch{}
+  }
+  run();
+}).catch(run);
+
+/* ---------- tidy: sort every pasted line into a kind ---------- */
+function tidy(raw){
+  const head={},items=[],ignored=[],notes={joined:0,marks:0,headRepeat:0,timeAlone:0,fixedTimes:0};
+  let pending=null,last=null,blank=true;
+  for(let line of raw.split(/\r?\n/)){
+    line=line.trim();
+    if(/^```/.test(line)||!line){blank=true;continue}
+    const was=line;
+    line=line.replace(/^(\*\*|__)+|(\*\*|__)+$/g,'').replace(/^[-*•]\s+(?=[\[\d#=]|say|scene)/i,'').trim();
+    if(line!==was)notes.marks++;
+    let m;
+    if(m=line.match(RX.say)){items.push({k:'say',a:m[1],b:m[2]});pending=null;last=null}
+    else if(m=line.match(RX.scene)){const a=toSec(m[1]),b=toSec(m[2]);items.push({k:'scene',v:`${a!=null?clock(a):m[1]}-${b!=null?clock(b):m[2]} | ${m[3].trim()}`});pending=null;last=null}
+    else if(m=line.match(RX.sceneOther)){items.push({k:'scene',v:m[1].trim()});pending=null;last=null}
+    else if(m=line.match(RX.head)){const k=m[1].toLowerCase();if(k in head)notes.headRepeat++;else head[k]=m[2].trim();pending=null;last=null}
+    else if(m=line.match(RX.part)){items.push({k:'part',v:m[1].trim()});pending=null;last=null}
+    else if(m=line.match(RX.stop)){const t=toSec(m[1]);if(t==null){ignored.push(was)}else{if(m[1]!==clock(t))notes.fixedTimes++;const f=m[2].split(/\s*\|\s*/).map(x=>x.trim()).filter(Boolean);items.push({k:'stop',t,f});}pending=null;last=null}
+    else if(m=line.match(RX.timeOnly)){const t=toSec(m[1]);if(t==null)ignored.push(was);else{pending=t;if(m[1]!==clock(t))notes.fixedTimes++}last=null}
+    else if((m=line.match(RX.passage))&&toSec(m[1])!=null&&m[2].trim()){const t=toSec(m[1]);if(m[1]!==clock(t))notes.fixedTimes++;last={k:'p',t,s:m[2].trim()};items.push(last);pending=null}
+    else if(pending!=null){last={k:'p',t:pending,s:line};items.push(last);pending=null;notes.timeAlone++}
+    else if(last&&!blank){last.s+=' '+line;notes.joined++}
+    else ignored.push(was);
+    blank=false;
+  }
+  for(const it of items)if(it.k==='p'){const c=it.s.replace(/\*\*|__|`/g,'');if(c!==it.s){notes.marks++;it.s=c}it.s=it.s.replace(/\s+/g,' ')}
+  return {head,items,ignored,notes};
+}
+
+/* ---------- check and build the file ---------- */
+function build(r,pack,end){
+  const issues=[],E=(t,m)=>issues.push(['err',t,m]),W=(t,m)=>issues.push(['warn',t,m]),N=(t,m)=>issues.push(['note',t,m]);
+  const {head,items}=r,ps=items.filter(i=>i.k==='p'),stops=items.filter(i=>i.k==='stop');
+  if(!ps.length)return {issues:[['err',null,'I found no passages (lines that start with a time followed by text).']],file:''};
+  const city=(pack?.text.match(/^city:\s*(.+)$/m)||[])[1]||stops.map(s=>s.f[2]).find(Boolean)||'';
+  // every passage needs a stop above it
+  if(!items.slice(0,items.indexOf(ps[0])).some(i=>i.k==='stop')){items.splice(items.indexOf(ps[0]),0,{k:'stop',t:ps[0].t,f:['Welcome'],added:true});W(ps[0].t,'There was no stop before the first passage, so I added one called "Welcome".')}
+  for(const s of items.filter(i=>i.k==='stop')){
+    if(s.f.length<3&&!s.added)W(s.t,`The stop "${s.f[0]}" has ${s.f.length} of its 4 parts (time, English name, local name, city). I filled in the missing ones.`);
+    s.f=[s.f[0]||'Stop',s.f[1]||s.f[0]||'Stop',s.f[2]||city||s.f[0]||'Stop'];
+  }
+  // order and timing
+  const allStops=items.filter(i=>i.k==='stop');
+  allStops.forEach((s,i)=>{const n=allStops[i+1];if(n&&n.t<=s.t)E(n.t,`Stop "${n.f[0]}" starts at ${clock(n.t)}, not after the stop before it (${clock(s.t)}).`);if(n&&n.t-s.t<60&&n.t>s.t)W(s.t,`Stop "${s.f[0]}" lasts only ${n.t-s.t} seconds.`)});
+  let talk=0,quiet=0;
+  ps.forEach((p,i)=>{
+    const n=ps[i+1],need=speech(p.s),w=words(p.s);talk+=need;
+    if(n&&n.t<=p.t){E(n.t,`This passage's time is not after the one before it (${clock(p.t)}). Times must only go up.`);return}
+    const gap=n?n.t-p.t:(end?end-p.t:null);
+    if(gap!=null){
+      if(need>gap*1.3)E(p.t,`This passage needs about ${Math.round(need)} seconds of speech but has ${gap}. Even with the voice sped up it falls behind by about ${Math.round(need/1.3-gap)} seconds. Shorten it by about ${Math.ceil((need-gap)*2.3)} words, or start the next passage later.`);
+      else if(need>gap)W(p.t,`A little long: about ${Math.round(need)} seconds of speech in ${gap}. The voice will speed up by about ${Math.round((need/gap-1)*100)} percent here.`);
+      else if(gap-need>120){quiet++;N(p.t,`After this passage the guide is quiet for about ${Math.round((gap-need)/60*10)/10} minutes.`)}
+    }
+    if(w>250)W(p.t,`${w} words in one paragraph (the limit is 250). It works, but it is a long block to read.`);
+  });
+  const anyStopAt=new Set(allStops.map(s=>s.t));
+  // the file the site reads
+  const out=[],seen=new Set();
+  head.stops='own';
+  if(!head.video&&$('vid').value)head.video=$('vid').value.trim();
+  for(const k of HEAD)if(head[k])out.push(`${k}: ${head[k]}`);
+  if(!head.title)W(null,'There is no "title:" line, so the tour will be called by the video\'s name.');
+  out.push('');
+  let prev='';
+  for(const it of items){
+    if((it.k==='scene'||it.k==='say')&&prev==='p')out.push(''); // a blank line between a piece's passages and the next notes
+    prev=it.k;
+    if(it.k==='scene')out.push('scene: '+it.v);
+    else if(it.k==='part')out.push('','== '+it.v,'');
+    else if(it.k==='stop')out.push('',`# ${clock(it.t)} | ${it.f.join(' | ')}`,'');
+    else if(it.k==='p')out.push(`${clock(it.t)} ${it.s}`);
+    else if(it.k==='say'){const key=it.a.toLowerCase();if(!seen.has(key)){seen.add(key);out.push(`say: "${it.a}" > "${it.b}"`)}}
+  }
+  const file=out.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+  return {issues,file,stats:{stops:allStops.length,passages:ps.length,scenes:items.filter(i=>i.k==='scene').length,say:seen.size,talk,first:ps[0].t,last:ps.at(-1).t,quiet}};
+}
+
+/* ---------- page ---------- */
+let RESULT=null;
+function run(){
+  const raw=$('raw').value;store.set('try-raw',raw);
+  if(!raw.trim()){$('sum').innerHTML='<span class="dim">Paste a reply above.</span>';$('issues').innerHTML='';$('out').value='';$('ignoredBox').hidden=true;['play','copy','dl'].forEach(b=>$(b).disabled=true);return}
+  const r=tidy(raw);
+  if(r.head.video&&!$('vid').dataset.typed)$('vid').value=r.head.video;
+  const id=videoId($('vid').value),pack=PACKS.find(p=>p.id===id);
+  const end=pack&&(pack.text.match(/^end:\s*(\S+)/m)||[])[1];
+  const b=build(r,pack,end?toSec(end):null);RESULT={...b,id,pack,head:r.head};
+  const st=b.stats,errs=b.issues.filter(i=>i[0]==='err').length,warns=b.issues.filter(i=>i[0]==='warn').length;
+  const fixes=[r.notes.fixedTimes&&`${r.notes.fixedTimes} times rewritten as H:MM:SS`,r.notes.timeAlone&&`${r.notes.timeAlone} passages joined to the time on the line above`,r.notes.joined&&`${r.notes.joined} broken lines joined back into their paragraph`,r.notes.marks&&`${r.notes.marks} bold or code marks removed`,r.notes.headRepeat&&`${r.notes.headRepeat} repeated header lines dropped`].filter(Boolean);
+  $('sum').innerHTML=st?[`<span><b>${st.stops}</b> stops</span>`,`<span><b>${st.passages}</b> passages</span>`,`<span>covers <b>${clock(st.first)}</b> to <b>${clock(st.last)}</b></span>`,`<span>about <b>${Math.max(1,Math.round(st.talk/60))}</b> minute${Math.round(st.talk/60)>1?'s':''} of speech</span>`,`<span><b>${st.scenes}</b> scene lines</span>`,`<span><b>${st.say}</b> pronunciation lines</span>`,`<span><b style="color:${errs?'var(--red)':'inherit'}">${errs}</b> problems, <b>${warns}</b> warnings</span>`].join('')+(fixes.length?`<span class="dim" style="flex-basis:100%">Fixed by itself: ${fixes.join('; ')}.</span>`:'')+(!id?`<span style="flex-basis:100%;color:var(--red)">Paste the YouTube link in box 2 to play it.</span>`:pack?`<span class="dim" style="flex-basis:100%">Video recognised: the site's "${esc(pack.folder)}" tour.</span>`:`<span class="dim" style="flex-basis:100%">This video has no folder on the site yet. It will still play here.</span>`):'';
+  $('issues').innerHTML=b.issues.map(([k,t,m])=>`<li class="${k}">${t!=null?`<b>${clock(t)}</b> `:''}${esc(m)}</li>`).join('');
+  $('ignoredBox').hidden=!r.ignored.length;$('ignoredSum').textContent=`${r.ignored.length} lines I ignored, because they are not part of the script (open to check)`;$('ignored').textContent=r.ignored.join('\n');
+  $('out').value=b.file;
+  $('play').disabled=!b.file||!id;$('copy').disabled=$('dl').disabled=!b.file;
+  publishHelp();
+}
+const fileName=()=>(RESULT?.head.label||RESULT?.head.for||'script').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'script';
+function publishHelp(){
+  const f=RESULT?.pack?.folder,n=fileName();
+  $('publish').innerHTML=`<p>The easy way: send the tidied script to Claude (copy it into the chat, or download the file and attach it), and say which tour it belongs to.</p>
+  <p>Or do it yourself on GitHub:</p><ol class="steps">
+  <li>Click <b>Download it as a file</b>. It is saved as <code>${esc(n)}.txt</code>. The name may only use small letters, numbers and hyphens.</li>
+  ${f?`<li>On GitHub, open the travel-guide repository, then the folders <code>tours</code> and <code>${esc(f)}</code>.</li>`:'<li>This video has no folder on the site yet. Ask Claude to set one up first (it takes a minute), then come back to step 3.</li>'}
+  <li>Click <b>Add file</b>, then <b>Upload files</b>, drag the file in, and click <b>Commit changes</b>.</li>
+  <li>Go back to the <code>tours</code> folder, open <code>index.txt</code>, click the pencil, add a new line <code>${esc(f||'folder')}/${esc(n)}</code> at the end, and click <b>Commit changes</b>.</li>
+  <li>Wait about a minute. The tour appears on the home page.</li></ol>`;
+}
+$('raw').value=store.get('try-raw','');
+let timer;$('raw').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,250)});
+$('vid').addEventListener('input',()=>{$('vid').dataset.typed=1;clearTimeout(timer);timer=setTimeout(run,250)});
+$('play').onclick=()=>{
+  if(!RESULT?.file||!RESULT.id)return;
+  let pack=RESULT.pack?RESULT.pack.text.replace(/^video:.*$/m,'video: '+RESULT.id):`video: ${RESULT.id}\ntitle: (the video)\n`;
+  pack=pack.replace(/^headline:.*\n?/m,'')+`\nheadline: Preview: ${RESULT.head.title||'your script'}\n`;
+  const ok=store.set('preview',{pack,script:RESULT.file});
+  if(!ok){alert('This browser would not store the script (it may be too big, or private browsing is on).');return}
+  location.href='tour.html?preview';
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('copy').textContent='Copied'}catch{$('out').select();document.execCommand('copy');$('copy').textContent='Copied'}setTimeout(()=>$('copy').textContent='Copy the tidied script',1800)};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'text/plain'}));a.download=fileName()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+}
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <meta name="description" content="A narrated walking tour: the video on one side, a spoken guide script that keeps time with it on the other.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23b5121b'/><rect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='white' stroke-width='1.6'/><text x='16' y='23' font-family='Georgia' font-size='19' font-weight='700' fill='white' text-anchor='middle'>P</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b5121b'/><circle cx='17.4' cy='6.2' r='2.7' fill='%23fff'/><path d='M16.6 10.8 15 18.6 M16.4 11.4 19.2 15 20.4 18.6 M16.4 11.4 13.6 14.8 12.8 18.4 M15 18.6 17 22.8 18.6 27.4 M15 18.6 13.2 23 10.8 27' fill='none' stroke='%23fff' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Yrsa:wght@400;500;600&display=swap">
@@ -25,7 +25,9 @@ button{cursor:pointer}
 main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,33vw,540px)}
 
 .stage{background:var(--stage);color:var(--on);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:20px clamp(14px,2vw,32px);overflow-y:auto}
-.screen{position:relative;width:min(100%,calc((100dvh - 250px)*16/9));margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
+.home{align-self:flex-start;flex:none;display:flex;align-items:center;gap:6px;padding:3px 12px 3px 3px;background:var(--red);color:#fff;border-radius:6px;text-decoration:none;font:600 15px/1 Yrsa,Georgia,serif;text-transform:uppercase;letter-spacing:.06em;box-shadow:0 2px 5px #0005}
+.home svg{width:30px;height:30px}.home span{padding-top:2px}.home:hover{filter:brightness(1.12)}
+.screen{position:relative;width:min(100%,calc((100dvh - 300px)*16/9));margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;flex:none}
 .screen iframe,#player{position:absolute;inset:0;width:100%;height:100%;border:0}
 .under{width:min(100%,calc((100dvh - 250px)*16/9));margin:0 auto;display:grid;gap:14px}
 
@@ -110,6 +112,7 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
 @media(max-width:899px){
  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
  .stage{padding:0 0 10px;gap:10px;overflow:visible}
+ .home{margin:8px 0 0 12px;font-size:13px}.home svg{width:24px;height:24px}
  .screen{width:min(100%,calc(46dvh*16/9));border-radius:0}.under{width:100%;padding:0 12px;gap:8px}
  .next,.route{display:none}
  .plate>span{padding:4px 11px 1px}.plate small{font-size:13px}.plate b{font-size:19px}
@@ -125,6 +128,7 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
 <body>
 <main>
 <section class="stage" aria-label="Video">
+  <a class="home" href="./" title="All walking tours"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="17.4" cy="6.2" r="2.7" fill="#fff"/><path d="M16.6 10.8 15 18.6 M16.4 11.4 19.2 15 20.4 18.6 M16.4 11.4 13.6 14.8 12.8 18.4 M15 18.6 17 22.8 18.6 27.4 M15 18.6 13.2 23 10.8 27" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Walking tours</span></a>
   <div class="screen">
     <div id="player"></div>
     <div class="cover" id="cover">
@@ -181,7 +185,8 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 {
-const TOUR=new URLSearchParams(location.search).get('tour')||'', $=id=>document.getElementById(id), ss=window.speechSynthesis;
+const PREVIEW=new URLSearchParams(location.search).has('preview'); // a script pasted into try.html, kept only in this browser
+const TOUR=PREVIEW?'preview/try':new URLSearchParams(location.search).get('tour')||'', $=id=>document.getElementById(id), ss=window.speechSynthesis;
 let VIDEO='',PACK={say:[]},SCR={}; // the video pack and the script of the chosen tour
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('prague-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('prague-'+k,JSON.stringify(v))}catch{}}};
 const secs=s=>s.split(':').reduce((a,b)=>a*60+ +b,0);
@@ -189,7 +194,8 @@ const clock=t=>{t=Math.max(0,Math.round(t));const h=t/3600|0,m=(t%3600)/60|0,s=S
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // How an English computer voice should pronounce the local words: the say: lines of the video pack. The screen keeps the real spelling.
-const spoken=s=>PACK.say.reduce((t,[a,b])=>t.split(a).join(b),s);
+let SAY=[]; // filled by load(): the script's own say: lines (longest first), then the video pack's
+const spoken=s=>SAY.reduce((t,[a,b])=>t.split(a).join(b),s);
 
 let stops=[],cues=[],player,ready=false,playing=false,started=false,last=0,lastAt=0;
 let cur=-1,sen=0,talking=false,done=true,token=0,waiting=-1,silentTicks=0,guideOn=true,voice=null,shownStop=-1,vol=-1,saved=0;
@@ -208,6 +214,9 @@ function meta(txt){ // the "key: value" lines at the top of a file; say: lines p
 }
 function load(videoTxt,scriptTxt){
   PACK=meta(videoTxt);SCR=meta(scriptTxt);VIDEO=PACK.video;let part='',m;
+  // say: lines may sit anywhere in a script (each piece from the AI ends with its own); scene: lines are notes for people and are skipped
+  const own=[...scriptTxt.matchAll(/^say: "(.*)" > "(.*)"\s*$/gm)].map(q=>[q[1],q[2]]).sort((a,b)=>b[0].length-a[0].length);
+  SAY=[...own,...PACK.say];
   // stops: where, when and what to call them. Normally they come from the video pack; a script that says "stops: own"
   // brings its own list (needed when two scripts place the walker differently in the same video).
   for(const line of (SCR.stops==='own'?scriptTxt:videoTxt).split(/\r?\n/)){
@@ -429,7 +438,7 @@ function oops(code){
 }
 window.onYouTubeIframeAPIReady=()=>{
   player=new YT.Player('player',{videoId:VIDEO,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
-    onReady(){ready=true;$('start').disabled=$('play').disabled=false;$('start').textContent='Start the tour';const p=store.get('pos-'+TOUR,0);if(p>60){$('resume').hidden=false;$('resume').textContent='Carry on from '+clock(p);$('resume').onclick=()=>begin(p)}},
+    onReady(){ready=true;if(!PACK.end){const d=player.getDuration?.();if(d>0){PACK.end=clock(d);dress();const b=$('route').lastElementChild;if(b)b.style.flexGrow=Math.max(40,d-stops.at(-1).t)}}$('start').disabled=$('play').disabled=false;$('start').textContent='Start the tour';const p=store.get('pos-'+TOUR,0);if(p>60){$('resume').hidden=false;$('resume').textContent='Carry on from '+clock(p);$('resume').onclick=()=>begin(p)}},
     onStateChange:onState,onError:e=>oops(e.data)}});
 };
 
@@ -472,11 +481,12 @@ async function scriptChooser(){ // every script listed in tours/index.txt for th
     location.search='?tour='+to;
   };
 }
-(/^[a-z0-9-]+\/[a-z0-9-]+$/.test(TOUR)?Promise.all([fetchText('tours/'+TOUR.split('/')[0]+'/video.txt'),fetchText('tours/'+TOUR+'.txt')]):Promise.reject(1)).then(([video,script])=>{
+(PREVIEW?(store.get('preview',null)?Promise.resolve([store.get('preview').pack,store.get('preview').script]):Promise.reject(1))
+ :/^[a-z0-9-]+\/[a-z0-9-]+$/.test(TOUR)?Promise.all([fetchText('tours/'+TOUR.split('/')[0]+'/video.txt'),fetchText('tours/'+TOUR+'.txt')]):Promise.reject(1)).then(([video,script])=>{
   load(video,script);dress();try{initMap()}catch(e){$('map').hidden=true;$('guide').classList.add('nomap')}render();if(!ss)$('mute').hidden=true;
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>oops();document.head.append(s);
   setInterval(tick,200);
-  scriptChooser().catch(()=>{});
+  if(!PREVIEW)scriptChooser().catch(()=>{});else{$('all').href='try.html';$('all').textContent='Back to the script page'}
 }).catch(why=>{$('cover').hidden=true;$('script').innerHTML=why===1?'<p>That tour is not in the list or its files are missing. <a href="./">See all tours</a>.</p>':location.protocol==='file:'?'<p>This page only works once it is online, because YouTube will not play inside a file opened from your computer. Drop the zip on vercel.com/drop and open the link it gives you.</p>':'<p>The guide script could not be loaded. Please reload the page.</p>'});
 }
 </script>
