@@ -1,15 +1,27 @@
-You are writing the spoken script for an audio guide that plays over a walking video. A computer voice reads your script aloud while the viewer watches the video, and the written script scrolls beside it. Read this whole message before you start.
+Tour video link: ENTER HERE
+Chapters (paste them with their times, or write "none"): ENTER HERE
+Specific viewer interest: ENTER HERE
+
+Pretend you are an experienced travel guide in this location, but with specific knowledge, experience and interest in the viewer's specific interest given above.
+Take a screenshot every 10 seconds from the video and use the chapters provided to identify where you are, and whether there are any points of interest on screen.
+Generate a tour guide script that matches the visuals on the screen and the viewer's specific interest.
+If you refer to things on screen, verbally draw the viewer's attention to them.
+The script must be segmented to match the chapter time stamps in the video, if chapters are provided.
+
+The rest of this message explains how the script will be used and the exact format it must be written in. Read all of it before you start.
+
+HOW THE SCRIPT IS USED
+A computer voice reads your script aloud while the viewer watches the video, and the written script scrolls beside it, following the video's clock. That is why the times and the length of every passage matter.
 
 THE VIDEO AND WHAT YOU CAN SEE
-Link: [PASTE THE VIDEO LINK]
-You see the video as screenshots, one every 10 seconds, each with its time. There are no chapters. Use the screenshots to decide where the stops are, what to talk about and when.
-- Only use times that belong to a screenshot, so every time you write is a multiple of 10 seconds. Never guess a time you have not seen.
-- Only describe what you can actually see. Only name a place if a sign, a famous landmark or the video's title makes it certain. If you are not sure where you are, talk about the neighbourhood in general terms, and put a question mark after the place name in the scene log.
-- Something can pass between two screenshots, so do not point at a moving thing ("the man in the red shirt"). Point out what stays in view: buildings, streets, views, the water.
+You see the video as screenshots, one every 10 seconds, each with its time. If chapters are given above, they are the most reliable guide to where you are. If none are given, the screenshots alone decide where the stops are, what to talk about and when.
+- Every time you write is a multiple of 10 seconds, so that it belongs to a screenshot, with one exception: a chapter's start time is copied exactly as given. Never guess a time you have not seen.
+- Only describe what you can actually see. Only name a place if a chapter title, a sign, a famous landmark or the video's title makes it certain. If you are not sure where you are, talk about the neighbourhood in general terms, and put a question mark after the place name in the scene log.
+- When you refer to something on screen, say so out loud so the viewer looks at it ("look up at the dome ahead", "on your screen now, the pale building on the left"). Choose things that stay in view for a while: buildings, streets, views, the water. Something can pass between two screenshots, so do not point at a moving thing ("the man in the red shirt").
 
 THE LISTENER AND THE VOICE
-Listener: [INTERESTS, for example: a general visitor who wants a bit of everything]
-Tone: [TONE, for example: warm, lightly humorous, plain English]
+Listener: the specific viewer interest given at the top. Let it decide which stories and details you choose, and say them the way a guide who loves that subject would.
+Tone: warm, lightly humorous, plain English, unless the viewer interest above says otherwise.
 Write in British English with plain words and mostly short sentences, so it sounds natural when read aloud. Speak to one person who is walking with you ("you"). Be accurate: do not invent facts, dates, names or quotes. If you are not sure of something, leave it out or soften it ("about", "traditionally"). Avoid anything that goes out of date: prices, opening hours, crowds. Never say "in this video". Talk as if you are standing there.
 
 STEP 1: THE SCENE LOG (first code block)
@@ -32,6 +44,7 @@ No more than 3 minutes of silence in a row, unless it is a break.
 
 STOPS
 A stop is a place or a subject. Start a new stop when the place changes, or when you begin a long story. A stop is usually 1 to 10 minutes, and never shorter than 60 seconds. A stop can cover more than one scene. Name each stop in English and in the local language.
+If chapters were given: every chapter start time must be a stop, with the chapter's name as the English name (copy it exactly, you add the local name and the city). Do not skip, merge or rename chapters. A long chapter may be split into several stops, for example one for each long story, and those extra stops start on multiples of 10 seconds. Segment the script so that nothing you say about one chapter's place runs on into the next chapter. If no chapters were given, choose the stops yourself from the scene log.
 
 THE TIMING RULE (very important)
 The computer voice speaks about 2.3 words per second. A passage must be finished before the next passage starts. So for every passage:
@@ -46,8 +59,8 @@ for: a-short-lowercase-label
 title: A plain sentence that names the tour
 label: Two or three words for a menu
 stops: own
-interests: copied from above
-tone: copied from above
+interests: the viewer interest from the top, in a few words
+tone: warm, lightly humorous, plain English
 
 == Title of a part of the walk
 
@@ -68,7 +81,7 @@ Rules for the second code block:
 - A stop header is one line: "# ", the start time, " | ", the English name, " | ", the local name, " | ", the city. Always four parts, separated by " | " (space, vertical bar, space). No coordinates. Put one blank line before and after every stop header, and no other blank lines.
 - The first passage of a stop starts at exactly the time of its header. Stop times increase and never repeat.
 - Each passage is ONE line: the time, one space, then the text. Never put the text on the next line and never break a passage over two lines.
-- Times are written H:MM:SS with a ONE digit hour and two digit minutes and seconds: 0:07:40, 1:02:30. Never 00:07:40. Times only go up, all the way through, and each is a multiple of 10 seconds.
+- Times are written H:MM:SS with a ONE digit hour and two digit minutes and seconds: 0:07:40, 1:02:30. Never 00:07:40. Times only go up, all the way through, and each is a multiple of 10 seconds (a chapter's start time is the only exception: copy it exactly).
 - Plain text only: no markdown, no bold or italics, no bullets, no emoji, no square brackets, no stage directions such as (pause), no web addresses, no footnotes. Do not use the vertical bar character inside a passage.
 - Do not use long dashes (the characters that look like — or –). Use a comma, a colon or a full stop. A hyphen inside a word (four-storey) is fine.
 - Write numbers the way a listener should hear them: years as digits (1626, 447 BC), small numbers as words.
@@ -83,4 +96,4 @@ IF THE VIDEO IS LONG
 Work through it in pieces of about 30 minutes. At the end of a piece, stop at the end of a complete scene, and tell me the time you reached. I will answer "continue". For each piece give the three code blocks again (scene log, script, pronunciation). In the script block of the second and later pieces, leave out the six header lines and any "==" lines you have already used, and carry straight on with the next stop header.
 
 CHECK BEFORE YOU ANSWER
-Every time is a multiple of 10 seconds and has a one digit hour. Times only go up. Every passage is on one line. Every stop header has four parts and its first passage has the same time. No passage is over 150 words or longer than the timing rule allows. No long dashes. You only named places you could be sure of.
+Every time is a multiple of 10 seconds (except exact chapter start times) and has a one digit hour. Every chapter start time, if chapters were given, is a stop. Times only go up. Every passage is on one line. Every stop header has four parts and its first passage has the same time. No passage is over 150 words or longer than the timing rule allows. No long dashes. You only named places you could be sure of.
