@@ -22,10 +22,16 @@ Be concise, push back where something is a bad idea, and never just agree.
 - Never hyphenate words at line breaks in any document produced.
 
 ## Current files
-- `index.html`: the whole player (HTML, CSS and JS in one file). Leaflet 1.9.4 is loaded from jsDelivr with integrity hashes. Map tiles: OpenStreetMap standard tiles. Dark mode inverts them with a CSS filter.
-- `script.txt`: the live Prague script (old single-file format). Stop header: `# H:MM:SS | English name | local name | area | lat,lng | kind`, where kind is `osm`, `derived` or `approx`. Passages: `H:MM:SS text`. Part titles: `== Part title`.
-- `tours/prague/video.txt` and `tours/prague/general.txt`: the SAME content split into the new two-layer format (see below). Not used by the site yet. Round trip was verified: 35 stops, 99 passages, 3 parts, identical to `script.txt`.
-- `tools/split_tour.py`: one-off converter that made the split.
+- `index.html`: the home page. Reads `tours/index.txt` (one `folder/script` per line, e.g. `prague/general`), reads each video pack and script header, and lists the tours with links to `tour.html?tour=prague/general`.
+- `tour.html`: the player (HTML, CSS and JS in one file). Reads `?tour=folder/script`, loads `tours/folder/video.txt` and `tours/folder/script.txt`, and joins the words to the stops by stop time. Nothing about Prague is left in its code. Leaflet 1.9.4 is loaded from jsDelivr with integrity hashes. Map tiles: OpenStreetMap standard tiles (dark mode inverts them with a CSS filter). Walking lines come from the free foot routing service (see below).
+- `tours/index.txt`: the list of tours the home page shows. Add a line when a new script is added (no automatic scan yet).
+- `tours/prague/video.txt`: the video pack. Header keys: `video`, `title`, `channel`, `filmed`, `city` (stops whose area equals the city show the country instead), `country`, `district`, `lang`, `farewell`, `headline`, `blurb`, and any number of `say: "written" > "spoken"` lines (pronunciation for the computer voice, earlier lines win). Then `== Part title` and stop lines `# H:MM:SS | English name | local name | area | lat,lng | kind` where kind is `osm`, `derived` or `approx`.
+- `tours/prague/general.txt`: a script. Header: `for`, `title`, `interests`, `tone`. Then `# H:MM:SS | English name` stop headers (the time must equal a stop time in the video pack) and passages `H:MM:SS text`.
+- `tools/split_tour.py`: one-off converter that made the split from the old single file (now removed).
+- The saved resume position is per tour (`prague-pos-<folder>/<script>` in localStorage); voice and speed settings are shared by all tours.
+
+## Walking lines (done)
+For each leg the page asks `https://routing.openstreetmap.de/routed-foot/route/v1/foot/` for the street path, keeps the answer in localStorage (`prague-routes1`, keyed by the two coordinates), fetches the next leg ahead of time, and falls back to a straight line if the request fails or the answer is absurd. Only landmark coordinates are sent. No line across a part boundary (film cut). Legs of 120 m or less whose route is more than twice as long stay straight, because the router walks round the edge of open squares (`SHORT_HOP` and `DETOUR` in `tour.html`).
 
 ## Plan (agreed with Kevin)
 One site, many tours. Two layers per video:
@@ -40,11 +46,8 @@ To build:
 Coordinates are NEVER taken from an AI. Find them with OpenStreetMap search (Nominatim) and check distances and speeds between consecutive stops.
 
 ## Next tasks, in order
-1. Walking line that follows streets. Plan: the page asks the free foot-routing service
-   (`https://routing.openstreetmap.de/routed-foot/route/v1/foot/lng,lat;lng,lat?overview=full&geometries=geojson`)
-   for each leg, caches the answer in `localStorage`, and falls back to today's straight line if the request fails.
-   Send only landmark coordinates. Keep the break where the film cuts (no line from stop 26 Yellow penguins to 27 National Museum, and none across a part boundary).
-2. Build the multi-tour structure above.
+1. Done: walking line that follows streets.
+2. Multi-tour structure: loader, home page and tour list are done (see Current files). Still to build: the prompt builder (video pack plus interests gives a prompt to paste into any AI, with a word budget per stop, the exact output format and a reminder not to invent coordinates) and the checker for the AI's reply. Plan: one static page `make.html`, all in the browser. The checker must pass the existing `general.txt`. The last stop has no end time in the video pack (the page assumes 150 s), so consider an optional `end:` key.
 3. Better voice (see below).
 
 ## Voice

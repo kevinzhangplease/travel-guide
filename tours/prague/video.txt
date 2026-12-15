@@ -1,6 +1,57 @@
 video: VZrcZLJ0HUM
 title: Prague Walking Tour 2025
 channel: HP Walking Tours
+filmed: August 2025
+city: Praha
+country: Česko
+district: Praha 1
+lang: cs
+farewell: Na shledanou
+headline: Prague, with a guide in your ear
+blurb: A walk from Old Town Square to the castle and back to the river.
+
+; How an English computer voice should say the local words. The screen keeps the real spelling.
+; Format: say: "written" > "spoken". Earlier lines win, so put longer names before short ones.
+say: "Jan Hus" > "Yahn Hooss"
+say: "Týn" > "Teen"
+say: "Černý" > "Cherny"
+say: "Vltava" > "Vultava"
+say: "Čertovka" > "Chair-tovka"
+say: "Vojanovy sady" > "Voyanovy saddy"
+say: "Vojan" > "Voyan"
+say: "Malé náměstí" > "Mahleh nah-myestee"
+say: "Malá Strana" > "Mahlah Strahna"
+say: "Hanuš" > "Hanoosh"
+say: "Bořivoj" > "Borzhivoy"
+say: "Mikoláš Aleš" > "Mikolahsh Alesh"
+say: "Harrachov" > "Harrakhov"
+say: "Dientzenhofer" > "Deentsen-hoffer"
+say: "dobrý den" > "dobree den"
+say: "děkuji" > "dyekooyee"
+say: "na zdraví" > "nah zdrahvee"
+say: "Rabbi Loew" > "Rabbi Lerv"
+say: "Čapek" > "Chahpeck"
+say: "Kozojedy" > "Kozo-yeddy"
+say: "Žižkov" > "Zhizhkov"
+say: "Petřín" > "Petr-zheen"
+say: "Mládková" > "Mlahdkovah"
+say: "Hradčany" > "Hradchany"
+say: "Tomáš Garrigue" > "Tomahsh Garrig"
+say: "Pištěk" > "Pishtyek"
+say: "Miloš" > "Meelosh"
+say: "Nový Svět" > "Novee Svyet"
+say: "Smiřický" > "Smirzhitskee"
+say: "Myslbek" > "Missel-beck"
+say: "Palach" > "Pallakh"
+say: "Zajíc" > "Zahyeets"
+say: "Václav" > "Vahtslav"
+say: "trdelník" > "turdelneek"
+say: "Máj" > "My"
+say: "Národní" > "Nahrodnee"
+say: "Bedřich" > "Bedrzhikh"
+say: "Na shledanou" > "Nah skhledanow"
+say: "Jan " > "Yahn "
+say: "Josef" > "Yosef"
 
 ; Stops: time | English name | local name | area | lat,lng | how the point was found
 
