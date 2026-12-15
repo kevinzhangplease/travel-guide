@@ -54,7 +54,7 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:4px}
   <textarea id="raw" spellcheck="false" placeholder="Paste here"></textarea>
 
   <div class="row" style="align-items:end">
-    <div style="flex:1 1 360px"><label for="vid">2. The video <span>(filled in from the script if Gemini wrote a video line; otherwise paste the YouTube link)</span></label>
+    <div style="flex:1 1 360px"><label for="vid">2. The video <span>(found by itself from the link in the script; type or paste a link here only if the script has none, or to change it)</span></label>
     <input id="vid" placeholder="https://www.youtube.com/watch?v=..."></div>
   </div>
 
@@ -101,6 +101,13 @@ function toSec(t){ // "00:01:30", "0:01:30" or "1:30" -> seconds, or null
   return m>59||s>59||[h,m,s].some(isNaN)?null:h*3600+m*60+s;
 }
 const videoId=s=>(String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)||String(s).trim().match(/^([\w-]{11})$/)||[])[1]||'';
+function findVideo(raw){ // the YouTube link in the pasted text: a "video:" line first (even with ** around it, a Markdown link or extra words), else the first YouTube link anywhere
+  const text=raw.replace(/\*\*|__/g,'').replace(/\[([^\]]*)\]\(([^)]*)\)/g,'$1 $2');
+  const line=text.split(/\r?\n/).find(l=>/^\s*[-*]?\s*(video|tour video link|video link)\s*:/i.test(l));
+  let id=line?videoId(line.replace(/^[^:]*:/,'')):'';
+  if(!id)id=videoId(text);
+  return id?{id,url:'https://www.youtube.com/watch?v='+id,from:line&&videoId(line.replace(/^[^:]*:/,''))?'its video line':'the text'}:null;
+}
 const sentences=s=>s.match(/[^.!?]+[.!?]+["”’)]*\s*/g)||[s];
 const speech=s=>sentences(s).reduce((a,x)=>a+x.length/CPS+.35,0);
 const words=s=>s.split(/\s+/).filter(Boolean).length;
@@ -192,18 +199,21 @@ function build(r,pack,end){
 }
 
 /* ---------- page ---------- */
-let RESULT=null;
+let RESULT=null,FOUND='';
 function run(){
   const raw=$('raw').value;store.set('try-raw',raw);
   if(!raw.trim()){$('sum').innerHTML='<span class="dim">Paste a reply above.</span>';$('issues').innerHTML='';$('out').value='';$('ignoredBox').hidden=true;['play','copy','dl'].forEach(b=>$(b).disabled=true);return}
   const r=tidy(raw);
-  if(r.head.video&&!$('vid').dataset.typed)$('vid').value=r.head.video;
+  const found=findVideo(raw);
+  if(found&&found.id!==FOUND){FOUND=found.id;$('vid').value=found.url;delete $('vid').dataset.typed} // a new link in the paste wins; a link typed by hand stays until the paste has a different one
+  else if(!found&&!$('vid').dataset.typed&&FOUND){FOUND='';$('vid').value=''}
   const id=videoId($('vid').value),pack=PACKS.find(p=>p.id===id);
+  if(id)r.head.video='https://www.youtube.com/watch?v='+id; else delete r.head.video;
   const end=pack&&(pack.text.match(/^end:\s*(\S+)/m)||[])[1];
   const b=build(r,pack,end?toSec(end):null);RESULT={...b,id,pack,head:r.head};
   const st=b.stats,errs=b.issues.filter(i=>i[0]==='err').length,warns=b.issues.filter(i=>i[0]==='warn').length;
   const fixes=[r.notes.fixedTimes&&`${r.notes.fixedTimes} times rewritten as H:MM:SS`,r.notes.timeAlone&&`${r.notes.timeAlone} passages joined to the time on the line above`,r.notes.joined&&`${r.notes.joined} broken lines joined back into their paragraph`,r.notes.marks&&`${r.notes.marks} bold or code marks removed`,r.notes.headRepeat&&`${r.notes.headRepeat} repeated header lines dropped`].filter(Boolean);
-  $('sum').innerHTML=st?[`<span><b>${st.stops}</b> stops</span>`,`<span><b>${st.passages}</b> passages</span>`,`<span>covers <b>${clock(st.first)}</b> to <b>${clock(st.last)}</b></span>`,`<span>about <b>${Math.max(1,Math.round(st.talk/60))}</b> minute${Math.round(st.talk/60)>1?'s':''} of speech</span>`,`<span><b>${st.scenes}</b> scene lines</span>`,`<span><b>${st.say}</b> pronunciation lines</span>`,`<span><b style="color:${errs?'var(--red)':'inherit'}">${errs}</b> problems, <b>${warns}</b> warnings</span>`].join('')+(fixes.length?`<span class="dim" style="flex-basis:100%">Fixed by itself: ${fixes.join('; ')}.</span>`:'')+(!id?`<span style="flex-basis:100%;color:var(--red)">Paste the YouTube link in box 2 to play it.</span>`:pack?`<span class="dim" style="flex-basis:100%">Video recognised: the site's "${esc(pack.folder)}" tour.</span>`:`<span class="dim" style="flex-basis:100%">This video has no folder on the site yet. It will still play here.</span>`):'';
+  $('sum').innerHTML=st?[`<span><b>${st.stops}</b> stops</span>`,`<span><b>${st.passages}</b> passages</span>`,`<span>covers <b>${clock(st.first)}</b> to <b>${clock(st.last)}</b></span>`,`<span>about <b>${Math.max(1,Math.round(st.talk/60))}</b> minute${Math.round(st.talk/60)>1?'s':''} of speech</span>`,`<span><b>${st.scenes}</b> scene lines</span>`,`<span><b>${st.say}</b> pronunciation lines</span>`,`<span><b style="color:${errs?'var(--red)':'inherit'}">${errs}</b> problems, <b>${warns}</b> warnings</span>`].join('')+(fixes.length?`<span class="dim" style="flex-basis:100%">Fixed by itself: ${fixes.join('; ')}.</span>`:'')+(!id?`<span style="flex-basis:100%;color:var(--red)">I could not find a YouTube link in the script. Paste it in box 2 to play it.</span>`:pack?`<span class="dim" style="flex-basis:100%">Video ${found&&FOUND===id?'link found in '+found.from+'; ':''}recognised as the site's "${esc(pack.folder)}" tour.</span>`:`<span class="dim" style="flex-basis:100%">This video has no folder on the site yet. It will still play here.</span>`):'';
   $('issues').innerHTML=b.issues.map(([k,t,m])=>`<li class="${k}">${t!=null?`<b>${clock(t)}</b> `:''}${esc(m)}</li>`).join('');
   $('ignoredBox').hidden=!r.ignored.length;$('ignoredSum').textContent=`${r.ignored.length} lines I ignored, because they are not part of the script (open to check)`;$('ignored').textContent=r.ignored.join('\n');
   $('out').value=b.file;
