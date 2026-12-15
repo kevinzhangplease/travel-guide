@@ -169,6 +169,7 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
   <div id="map" role="region" aria-label="Map of the walk: where you are now and the last three stops"></div>
   <div class="lower">
     <div class="top">
+      <select id="scripts" aria-label="Choose a script for this video" hidden></select>
       <select id="jump" aria-label="Jump to a stop"></select>
       <p id="state">Ready when you are</p>
     </div>
@@ -207,7 +208,9 @@ function meta(txt){ // the "key: value" lines at the top of a file; say: lines p
 }
 function load(videoTxt,scriptTxt){
   PACK=meta(videoTxt);SCR=meta(scriptTxt);VIDEO=PACK.video;let part='',m;
-  for(const line of videoTxt.split(/\r?\n/)){ // stops: where, when and what to call them
+  // stops: where, when and what to call them. Normally they come from the video pack; a script that says "stops: own"
+  // brings its own list (needed when two scripts place the walker differently in the same video).
+  for(const line of (SCR.stops==='own'?scriptTxt:videoTxt).split(/\r?\n/)){
     if(m=line.match(/^== (.+)/))part=m[1];
     else if(line.startsWith('# ')){const [t,name,cz,area,ll,kind]=line.slice(2).split(' | ');stops.push({t:secs(t),name,cz,area,part,kind,ll:ll?ll.split(',').map(Number):null,cues:[]});part=''}
   }
@@ -458,10 +461,22 @@ document.addEventListener('keydown',e=>{
 addEventListener('pagehide',()=>ss?.cancel());
 
 const fetchText=u=>fetch(u).then(r=>{if(!r.ok)throw 1;return r.text()}); // 1 = no such file
+async function scriptChooser(){ // every script listed in tours/index.txt for this video; shown only when there is a choice
+  const folder=TOUR.split('/')[0],mine=(await fetchText('tours/index.txt')).split(/\r?\n/).map(x=>x.trim()).filter(x=>x.startsWith(folder+'/'));
+  if(mine.length<2)return;
+  const opts=await Promise.all(mine.map(async t=>{try{const m=meta(await fetchText('tours/'+t+'.txt'));return{t,label:m.label||m.title||t}}catch{return{t,label:t}}}));
+  $('scripts').innerHTML=opts.map(o=>`<option value="${esc(o.t)}"${o.t===TOUR?' selected':''}>Script: ${esc(o.label)}</option>`).join('');
+  $('scripts').hidden=false;
+  $('scripts').onchange=()=>{ // same video, other words: carry the place over so "Carry on from" is offered there
+    const to=$('scripts').value;if(started)store.set('pos-'+to,Math.floor(now()));
+    location.search='?tour='+to;
+  };
+}
 (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(TOUR)?Promise.all([fetchText('tours/'+TOUR.split('/')[0]+'/video.txt'),fetchText('tours/'+TOUR+'.txt')]):Promise.reject(1)).then(([video,script])=>{
   load(video,script);dress();try{initMap()}catch(e){$('map').hidden=true;$('guide').classList.add('nomap')}render();if(!ss)$('mute').hidden=true;
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>oops();document.head.append(s);
   setInterval(tick,200);
+  scriptChooser().catch(()=>{});
 }).catch(why=>{$('cover').hidden=true;$('script').innerHTML=why===1?'<p>That tour is not in the list or its files are missing. <a href="./">See all tours</a>.</p>':location.protocol==='file:'?'<p>This page only works once it is online, because YouTube will not play inside a file opened from your computer. Drop the zip on vercel.com/drop and open the link it gives you.</p>':'<p>The guide script could not be loaded. Please reload the page.</p>'});
 }
 </script>

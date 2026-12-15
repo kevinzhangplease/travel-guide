@@ -59,7 +59,7 @@ text('tours/index.txt').then(async list=>{
         try{const s=meta(await text(`tours/${id}.txt`));
           items.push(`<li><a href="tour.html?tour=${id}"><strong>${esc(s.title||id)}</strong><span>${esc([s.interests&&'For: '+s.interests,s.tone&&'Tone: '+s.tone].filter(Boolean).join(' · '))}</span></a></li>`)}catch{}
       }
-      if(items.length)html.push(`<section class="tour"><h2>${esc(v.headline||v.title)}</h2><p class="by">${esc([v.title,v.channel&&'by '+v.channel,v.filmed&&'filmed '+v.filmed,stops+' stops'].filter(Boolean).join(' · '))}</p><ul>${items.join('')}</ul></section>`);
+      if(items.length)html.push(`<section class="tour"><h2>${esc(v.headline||v.title)}</h2><p class="by">${esc([v.title,v.channel&&'by '+v.channel,v.filmed&&'filmed '+v.filmed,stops&&stops+' stops'].filter(Boolean).join(' · '))}</p><ul>${items.join('')}</ul></section>`);
     }catch{}
   }
   $('list').innerHTML=html.join('')||'<p class="note">No tours are listed yet.</p>';
