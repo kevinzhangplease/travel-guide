@@ -1,7 +1,7 @@
 Tour video link: ENTER HERE
-Chapters (paste them with their times, or write "none"): ENTER HERE
 Specific viewer interest (and who is watching, for example "a city planner" or "a family with two young children"): ENTER HERE
 Tone (for example "warm with light humour" or "playful and witty"): ENTER HERE
+Chapters (paste them with their times, or write "none"): ENTER HERE
 
 Pretend you are an experienced travel guide in this location, but with specific knowledge, experience and interest in the viewer's specific interest given above.
 Take a screenshot every 10 seconds from the video and use the chapters provided to identify where you are, and whether there are any points of interest on screen.
@@ -66,11 +66,11 @@ For the very last passage, the time available is the time until the video ends. 
 OUTPUT FORMAT (a program reads this, so follow it exactly)
 Give ONE code block per piece (see IF THE VIDEO IS LONG). It holds everything, in this order: the header lines, the scene lines, the stops and passages, and the pronunciation lines. Do not split them into separate blocks or files. Lay it out exactly like this:
 
+video: https://www.youtube.com/watch?v=... (the tour video link from the top, copied exactly)
 for: a-short-lowercase-label
 title: A plain sentence that names the tour
 label: Two or three words for a menu
 stops: own
-video: the tour video link from the top, copied exactly
 interests: the viewer interest from the top, in a few words
 tone: the tone from the top, in a few words
 
@@ -94,7 +94,7 @@ say: "Trinità dei Monti" > "Trin-ee-tah day Mon-tee"
 say: "Lauterbrunnen" > "Low-ter-broo-nen"
 
 Rules for the code block:
-- The first seven lines (for, title, label, stops, video, interests, tone) are written once, at the very top. "stops: own" is copied exactly as shown.
+- The first seven lines (video, for, title, label, stops, interests, tone) are written once, at the very top. The very first line is always "video: " followed by the full YouTube link of the tour video, so the script always says which video it belongs to. "stops: own" is copied exactly as shown.
 - A part title ("== ...") on its own line is optional and for grouping stops into big sections of the walk. Use it at most four times. Leave a blank line before and after it.
 - A stop header is one line: "# ", the start time, " | ", the English name, " | ", the local name, " | ", the city. Always four parts, separated by " | " (space, vertical bar, space). No coordinates. Put one blank line before and after every stop header, and no other blank lines.
 - The first passage of a stop starts at exactly the time of its header. Stop times increase and never repeat.
@@ -112,4 +112,4 @@ IF THE VIDEO IS LONG
 Work through it in pieces of about 20 minutes, so that each reply stays complete and nothing is cut short. At the end of a piece, stop at the end of a complete scene, and tell me the time you reached. I will answer "continue". For each piece give ONE code block: its scene lines, then its stops and passages, then its pronunciation lines. I paste every piece underneath the previous one in the same file, so in the second and later pieces leave out the seven header lines and any "==" lines you have already used, and start with the scene lines of the new piece. Keep the same stop names and style from piece to piece, and do not repeat stories you told in an earlier piece.
 
 CHECK BEFORE YOU ANSWER
-Every time has a one digit hour. Every chapter start time, if chapters were given, is a stop at exactly that time. You did not write text for every screenshot: long subjects have a few flowing paragraphs. Times only go up. Everything is in ONE code block. Every scene line starts with "scene: " and every pronunciation line with "say: ". Every passage is on one line. Every stop header has four parts and its first passage has the same time. No passage is over 250 words or longer than the timing rule allows. Pointing phrases ("look", "notice", "on our left") are rare and only for things easy to miss. No long dashes. Canadian spelling and metric units. "We" for the walk. Every legend is told as a legend. You only named places you could be sure of.
+Every time has a one digit hour. Every chapter start time, if chapters were given, is a stop at exactly that time. You did not write text for every screenshot: long subjects have a few flowing paragraphs. Times only go up. The script starts with the video link line. Everything is in ONE code block. Every scene line starts with "scene: " and every pronunciation line with "say: ". Every passage is on one line. Every stop header has four parts and its first passage has the same time. No passage is over 250 words or longer than the timing rule allows. Pointing phrases ("look", "notice", "on our left") are rare and only for things easy to miss. No long dashes. Canadian spelling and metric units. "We" for the walk. Every legend is told as a legend. You only named places you could be sure of.

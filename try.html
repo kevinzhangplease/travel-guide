@@ -84,7 +84,7 @@ const text=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.text()});
 const pad=n=>String(n).padStart(2,'0');
 const clock=t=>`${t/3600|0}:${pad((t%3600)/60|0)}:${pad(t%60)}`;
 const CPS=14.5; // the guide page's speaking speed: characters a second, plus 0.35 s for every sentence
-const HEAD=['for','title','label','stops','video','interests','tone'];
+const HEAD=['video','for','title','label','stops','interests','tone'];
 const T='\\[?(\\d{1,2}:\\d{2}(?::\\d{2})?)\\]?'; // a time, maybe in square brackets, with or without hours
 const RX={
   head:/^(for|title|label|stops|video|interests|tone)\s*:\s*(.+)$/i,
