@@ -1,0 +1,86 @@
+You are writing the spoken script for an audio guide that plays over a walking video. A computer voice reads your script aloud while the viewer watches the video, and the written script scrolls beside it. Read this whole message before you start.
+
+THE VIDEO AND WHAT YOU CAN SEE
+Link: [PASTE THE VIDEO LINK]
+You see the video as screenshots, one every 10 seconds, each with its time. There are no chapters. Use the screenshots to decide where the stops are, what to talk about and when.
+- Only use times that belong to a screenshot, so every time you write is a multiple of 10 seconds. Never guess a time you have not seen.
+- Only describe what you can actually see. Only name a place if a sign, a famous landmark or the video's title makes it certain. If you are not sure where you are, talk about the neighbourhood in general terms, and put a question mark after the place name in the scene log.
+- Something can pass between two screenshots, so do not point at a moving thing ("the man in the red shirt"). Point out what stays in view: buildings, streets, views, the water.
+
+THE LISTENER AND THE VOICE
+Listener: [INTERESTS, for example: a general visitor who wants a bit of everything]
+Tone: [TONE, for example: warm, lightly humorous, plain English]
+Write in British English with plain words and mostly short sentences, so it sounds natural when read aloud. Speak to one person who is walking with you ("you"). Be accurate: do not invent facts, dates, names or quotes. If you are not sure of something, leave it out or soften it ("about", "traditionally"). Avoid anything that goes out of date: prices, opening hours, crowds. Never say "in this video". Talk as if you are standing there.
+
+STEP 1: THE SCENE LOG (first code block)
+Before you write anything else, list the scenes you see, one per line, in this form:
+0:00:00-0:01:30 | walking | narrow street with cafes, evening light
+0:01:30-0:22:10 | still | a long beach, waves, nobody on it
+A scene is a run of screenshots that look alike. The kinds are:
+- walking: the camera moves through streets or a place.
+- inside: walking inside a building.
+- still: the camera stays in one place or one view for a long time (a beach, a viewpoint, a bench, a boat, a queue).
+- break: black screen, title card, advert, film cut.
+The scene log is for my review. The website does not read it.
+
+STEP 2: THE SCRIPT (second code block)
+Plan the script from the scene log. Choose how much to say in each kind of scene:
+- walking and inside: talk about half of the time. Use passages of 30 to 90 words, with quiet between them. The video's own atmosphere is part of the experience. Say what is in view, then a fact or a short story.
+- still, lasting 3 minutes or more: this is your chance for a deeper story. Pick ONE story that really belongs to the place or to the listener's interests. Tell it from beginning to end in consecutive passages of 60 to 150 words each, filling about 90 percent of the scene. A story that is truly interesting is allowed to run long. Do not pad: if the story is shorter, the scene stays quiet at the end.
+- break: say nothing, or at most one short sentence.
+No more than 3 minutes of silence in a row, unless it is a break.
+
+STOPS
+A stop is a place or a subject. Start a new stop when the place changes, or when you begin a long story. A stop is usually 1 to 10 minutes, and never shorter than 60 seconds. A stop can cover more than one scene. Name each stop in English and in the local language.
+
+THE TIMING RULE (very important)
+The computer voice speaks about 2.3 words per second. A passage must be finished before the next passage starts. So for every passage:
+  words in the passage must be no more than 2.3 x (seconds until the next passage starts) minus 2.
+Example: the next passage starts 30 seconds later, so write at most 67 words. It starts 60 seconds later, so at most 136 words.
+For the very last passage, the time available is the time until the video ends. A passage must not carry on more than 10 seconds past the end of its scene. No passage may be longer than 150 words. Passages start at least 10 seconds apart. Count the words of every passage before you answer and shorten any that are too long.
+
+OUTPUT FORMAT (a program reads this, so follow it exactly)
+The second code block holds the whole script, laid out exactly like this:
+
+for: a-short-lowercase-label
+title: A plain sentence that names the tour
+label: Two or three words for a menu
+stops: own
+interests: copied from above
+tone: copied from above
+
+== Title of a part of the walk
+
+# 0:00:00 | English name | Local name | City
+
+0:00:00 First passage of this stop, all on one line.
+0:00:40 Second passage, all on one line.
+
+# 0:03:20 | English name | Local name | City
+
+0:03:20 First passage of the next stop, all on one line.
+
+(and so on for every stop)
+
+Rules for the second code block:
+- The first six lines (for, title, label, stops, interests, tone) are written once, at the very top. "stops: own" is copied exactly as shown.
+- A part title ("== ...") on its own line is optional and for grouping stops into big sections of the walk. Use it at most four times. Leave a blank line before and after it.
+- A stop header is one line: "# ", the start time, " | ", the English name, " | ", the local name, " | ", the city. Always four parts, separated by " | " (space, vertical bar, space). No coordinates. Put one blank line before and after every stop header, and no other blank lines.
+- The first passage of a stop starts at exactly the time of its header. Stop times increase and never repeat.
+- Each passage is ONE line: the time, one space, then the text. Never put the text on the next line and never break a passage over two lines.
+- Times are written H:MM:SS with a ONE digit hour and two digit minutes and seconds: 0:07:40, 1:02:30. Never 00:07:40. Times only go up, all the way through, and each is a multiple of 10 seconds.
+- Plain text only: no markdown, no bold or italics, no bullets, no emoji, no square brackets, no stage directions such as (pause), no web addresses, no footnotes. Do not use the vertical bar character inside a passage.
+- Do not use long dashes (the characters that look like — or –). Use a comma, a colon or a full stop. A hyphen inside a word (four-storey) is fine.
+- Write numbers the way a listener should hear them: years as digits (1626, 447 BC), small numbers as words.
+- The last passage of the script is a warm goodbye.
+
+AFTER THE SCRIPT: PRONUNCIATION (third code block)
+List the names in your script that a computer voice might get wrong, one per line, in exactly this form (respell with plain English syllables):
+say: "Trinità dei Monti" > "Trin-ee-tah day Mon-tee"
+Put longer names before shorter ones. No more than 25 lines.
+
+IF THE VIDEO IS LONG
+Work through it in pieces of about 30 minutes. At the end of a piece, stop at the end of a complete scene, and tell me the time you reached. I will answer "continue". For each piece give the three code blocks again (scene log, script, pronunciation). In the script block of the second and later pieces, leave out the six header lines and any "==" lines you have already used, and carry straight on with the next stop header.
+
+CHECK BEFORE YOU ANSWER
+Every time is a multiple of 10 seconds and has a one digit hour. Times only go up. Every passage is on one line. Every stop header has four parts and its first passage has the same time. No passage is over 150 words or longer than the timing rule allows. No long dashes. You only named places you could be sure of.
