@@ -229,6 +229,40 @@ function trail(i){ // stop numbers, newest first: this stop plus up to 3 earlier
   }
   return ids;
 }
+/* Walking lines that follow the streets. For each leg the page asks a free foot-routing service
+   (OpenStreetMap data, run by FOSSGIS) for the path between two landmark coordinates, keeps the answer
+   in this browser so it is only asked once, and draws a straight line until (or unless) the answer comes. */
+const ROUTE='https://routing.openstreetmap.de/routed-foot/route/v1/foot/',ROUTES_KEY='routes1';
+const routes=store.get(ROUTES_KEY,{}),asked=new Set(),retryAt={},waitingLegs=[];
+const legKey=(p,q)=>p.map(x=>x.toFixed(5)).join(',')+'>'+q.map(x=>x.toFixed(5)).join(',');
+const walked=r=>r.reduce((n,c,i)=>i?n+metres(r[i-1],c):0,0);
+// Open squares can't be crossed by a router, so on a very short hop it walks round the edge. Keep those hops straight.
+const SHORT_HOP=120,DETOUR=2;
+const legPath=(p,q)=>{const r=routes[legKey(p,q)];return r&&!(metres(p,q)<=SHORT_HOP&&walked(r)>DETOUR*metres(p,q))?[p,...r,q]:[p,q]}; // pins joined to the street path
+function wantLeg(p,q,urgent){
+  const k=legKey(p,q);
+  if(routes[k]||asked.has(k)||retryAt[k]>Date.now())return;
+  asked.add(k);const job=[k,p,q];urgent?waitingLegs.unshift(job):waitingLegs.push(job);pumpLegs();
+}
+let pumping=false;
+async function pumpLegs(){
+  if(pumping)return;pumping=true;
+  while(waitingLegs.length){
+    const [k,p,q]=waitingLegs.shift();
+    try{
+      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
+      const r=await fetch(`${ROUTE}${p[1]},${p[0]};${q[1]},${q[0]}?overview=full&geometries=geojson`,{signal:ctl.signal});
+      clearTimeout(to);
+      const j=await r.json(),rt=j.code==='Ok'&&j.routes&&j.routes[0],g=rt&&rt.geometry&&rt.geometry.coordinates;
+      if(!g||g.length<2||rt.distance>5*metres(p,q)+300)throw 0; // nothing usable, or an absurd detour: keep the straight line
+      routes[k]=g.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)]);store.set(ROUTES_KEY,routes);
+    }catch{retryAt[k]=Date.now()+120000} // try again in two minutes; the straight line stays meanwhile
+    asked.delete(k);
+    if(MAP.keys&&MAP.keys.includes(k))drawMap(shownStop,true,true);
+    await new Promise(r=>setTimeout(r,700)); // be gentle with a free service
+  }
+  pumping=false;
+}
 function tileLayer(){
   if(MAP.tiles)MAP.m.removeLayer(MAP.tiles);
   $('map').classList.toggle('night',MAP.dark.matches);
@@ -237,15 +271,20 @@ function tileLayer(){
 function initMap(){
   if(!window.L){$('map').hidden=true;$('guide').classList.add('nomap');return}
   MAP.m=L.map('map',{zoomControl:true,attributionControl:true,scrollWheelZoom:false,zoomSnap:.25,center:[50.0877,14.4211],zoom:17});
-  MAP.m.attributionControl.setPrefix('Straight lines between stops');
+  MAP.m.attributionControl.setPrefix('Walking routes: FOSSGIS');
   MAP.layer=L.layerGroup().addTo(MAP.m);tileLayer();MAP.dark.addEventListener?.('change',tileLayer);
   new ResizeObserver(()=>{MAP.m.invalidateSize({pan:false});drawMap(shownStop,true)}).observe($('map'));
 }
-function drawMap(i,still){
+function drawMap(i,still,late){ // late: a street route has just arrived, so only adjust the view if it no longer fits
   if(!MAP.m||i<0||!stops[i]?.ll)return;
-  const ids=trail(i),pts=ids.map(k=>stops[k].ll);MAP.layer.clearLayers();
-  for(let a=ids.length-1;a>0;a--) // oldest to newest, a little stronger each time
-    L.polyline([pts[a],pts[a-1]],{color:'#b5121b',weight:4,opacity:AGE_LINE[a-1],lineCap:'round',interactive:false}).addTo(MAP.layer);
+  const ids=trail(i),pts=ids.map(k=>stops[k].ll);MAP.layer.clearLayers();MAP.keys=[];
+  const paths=[];
+  for(let a=ids.length-1;a>0;a--){ // oldest to newest, a little stronger each time
+    const p=pts[a],q=pts[a-1];MAP.keys.push(legKey(p,q));wantLeg(p,q,true);
+    const path=legPath(p,q);paths.push(...path);
+    L.polyline(path,{color:'#b5121b',weight:4,opacity:AGE_LINE[a-1],lineCap:'round',lineJoin:'round',interactive:false}).addTo(MAP.layer);
+  }
+  if(i+1<stops.length&&stops[i+1].ll&&!stops[i+1].part&&metres(stops[i].ll,stops[i+1].ll)>25)wantLeg(stops[i].ll,stops[i+1].ll,false); // fetch the next leg ahead of time
   const box=L.latLngBounds(pts),right=pts[0][1]>box.getCenter().lng; // name label goes on the side with more room
   for(let a=ids.length-1;a>=0;a--){
     const k=ids[a],s=stops[k],cur=a===0;
@@ -253,9 +292,10 @@ function drawMap(i,still){
     if(cur)mk.bindTooltip(s.name,{permanent:true,direction:right?'left':'right',offset:[right?-22:22,0],className:'nm'});
     else mk.on('click',()=>go(s.t));
   }
-  const anim=!still&&!MAP.calm.matches;
+  const anim=!still&&!MAP.calm.matches,view=L.latLngBounds(pts.concat(paths));
+  if(late&&MAP.m.getBounds().contains(view))return;
   if(pts.length===1)MAP.m.setView(pts[0],17,{animate:anim,duration:.9});
-  else MAP.m.fitBounds(box,{paddingTopLeft:[50,56],paddingBottomRight:[50,34],maxZoom:18,animate:anim,duration:.9});
+  else MAP.m.fitBounds(view,{paddingTopLeft:[50,56],paddingBottomRight:[50,34],maxZoom:18,animate:anim,duration:.9});
 }
 
 /* ---------- following along ---------- */
