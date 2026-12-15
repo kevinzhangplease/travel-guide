@@ -218,6 +218,7 @@ function load(videoTxt,scriptTxt){
   }
   if(lost.length)console.warn('These script stops match no stop in the video pack and were left out:',lost.join(', '));
 }
+const endAt=()=>PACK.end?secs(PACK.end):stops.at(-1).t+150; // the video's end: the end: line of the video pack, else a guess
 const badge=k=>k||(PACK.city||'•')[0]; // stop 0 wears the first letter of the city
 const rough=sec=>{const m=Math.max(5,Math.round(sec/300)*5),h=m/60|0,r=m%60;return h?`${h} hour${h>1?'s':''}${r?' '+r:''}`:`${m} minutes`};
 function dress(){ // everything on the page that depends on which tour this is
@@ -225,13 +226,13 @@ function dress(){ // everything on the page that depends on which tour this is
   document.title=title;$('headline').textContent=PACK.headline||title;
   $('blurb').textContent=(PACK.blurb?PACK.blurb+' ':'')+'Press start, then just listen. The script on the right keeps pace with the video.';
   $('cz').lang=PACK.lang||'';
-  $('shortnote').textContent=' About '+rough(talk)+' instead of '+rough(stops.at(-1).t+150)+'.';
+  $('shortnote').textContent=' About '+rough(talk)+' instead of '+rough(endAt())+'.';
 }
 function render(){
   $('script').innerHTML=stops.map((s,i)=>(s.part?`<h2>${esc(s.part)}</h2>`:'')+`<section class="stop" id="stop${i}"><h3>${i?`<em>${i}</em>`:''}<span>${esc(s.name)}</span><time>${clock(s.t)}</time></h3>`+s.cues.map(c=>`<button class="cue" id="cue${c.i}" data-t="${c.t}" title="Play from ${clock(c.t)}">${c.s.map(x=>`<span class="s">${esc(x)}</span>`).join('')}</button>`).join('')+'</section>').join('')+
   `<p class="credit">Video: <a href="https://www.youtube.com/watch?v=${VIDEO}" target="_blank" rel="noopener">${esc(PACK.title||'the video')}</a>${PACK.channel?' by '+esc(PACK.channel):''}${PACK.filmed?', filmed in '+esc(PACK.filmed):''} and played through YouTube. The guide script is written separately and isn't affiliated with the channel.</p>`;
   $('jump').innerHTML=stops.map((s,i)=>`<option value="${i}">${i?i+'. ':''}${esc(s.name)} (${clock(s.t)})</option>`).join('');
-  $('route').innerHTML=stops.map((s,i)=>`<button data-i="${i}" title="${esc(s.name)}, ${clock(s.t)}" aria-label="${esc(s.name)}" style="flex-grow:${Math.max(40,(stops[i+1]?.t??s.t+150)-s.t)}"><i></i></button>`).join('');
+  $('route').innerHTML=stops.map((s,i)=>`<button data-i="${i}" title="${esc(s.name)}, ${clock(s.t)}" aria-label="${esc(s.name)}" style="flex-grow:${Math.max(40,(stops[i+1]?.t??endAt())-s.t)}"><i></i></button>`).join('');
   showStop(0);
 }
 function showStop(i){
@@ -400,7 +401,7 @@ function tick(){
   let k=0;while(k+1<stops.length&&stops[k+1].t<=t+.3)k++;
   showStop(k);
   const n=stops[k+1],seg=$('route').children[k]?.firstChild;
-  if(seg)seg.style.width=Math.min(100,(t-stops[k].t)/((n?.t??stops[k].t+150)-stops[k].t)*100)+'%';
+  if(seg)seg.style.width=Math.min(100,(t-stops[k].t)/((n?.t??endAt())-stops[k].t)*100)+'%';
   $('nextin').textContent=n?`Next stop in ${clock(n.t-t)}`:'Last stop';$('nextname').textContent=n?n.name:PACK.farewell||'Goodbye';
   const st=$('state'),nc=cues[cur+1];st.className=talking&&playing?'talk':'';
   st.textContent=!started?'Ready when you are':!playing?'Paused':talking?(guideOn?'The guide is talking':'Guide muted, script still follows'):nc?`Enjoy the walk. More from the guide in ${clock(nc.t-t)}`:'That was the last story. Enjoy the view';

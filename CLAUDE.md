@@ -25,8 +25,11 @@ Be concise, push back where something is a bad idea, and never just agree.
 - `index.html`: the home page. Reads `tours/index.txt` (one `folder/script` per line, e.g. `prague/general`), reads each video pack and script header, and lists the tours with links to `tour.html?tour=prague/general`.
 - `tour.html`: the player (HTML, CSS and JS in one file). Reads `?tour=folder/script`, loads `tours/folder/video.txt` and `tours/folder/script.txt`, and joins the words to the stops by stop time. Nothing about Prague is left in its code. Leaflet 1.9.4 is loaded from jsDelivr with integrity hashes. Map tiles: OpenStreetMap standard tiles (dark mode inverts them with a CSS filter). Walking lines come from the free foot routing service (see below).
 - `tours/index.txt`: the list of tours the home page shows. Add a line when a new script is added (no automatic scan yet).
-- `tours/prague/video.txt`: the video pack. Header keys: `video`, `title`, `channel`, `filmed`, `city` (stops whose area equals the city show the country instead), `country`, `district`, `lang`, `farewell`, `headline`, `blurb`, and any number of `say: "written" > "spoken"` lines (pronunciation for the computer voice, earlier lines win). Then `== Part title` and stop lines `# H:MM:SS | English name | local name | area | lat,lng | kind` where kind is `osm`, `derived` or `approx`.
+- `tours/prague/video.txt`: the video pack. Header keys: `video`, `title`, `channel`, `end` (total video length, H:MM:SS; gives the last stop a real end time, else the page assumes 150 s), `filmed`, `city` (stops whose area equals the city show the country instead), `country`, `district`, `lang`, `farewell`, `headline`, `blurb`, and any number of `say: "written" > "spoken"` lines (pronunciation for the computer voice, earlier lines win). Then `== Part title` and stop lines `# H:MM:SS | English name | local name | area | lat,lng | kind` where kind is `osm`, `derived` or `approx`.
 - `tours/prague/general.txt`: a script. Header: `for`, `title`, `interests`, `tone`. Then `# H:MM:SS | English name` stop headers (the time must equal a stop time in the video pack) and passages `H:MM:SS text`.
+- `tours/acropolis/video.txt`: video pack for https://www.youtube.com/watch?v=WHl2fyeoRKo (7 stops, `end: 0:47:05`). Coordinates from OpenStreetMap search. Stop 2 (History of Athens, 1:56) is the midpoint between the Theatre and the Odeon (`derived`); stop 6 (Panoramic views, 24:53) is a guess 80 m east of the Parthenon (`approx`). The last chapter runs 22 minutes, so more chapter marks inside it would improve it. No script yet, so it is not in `tours/index.txt` and not on the home page.
+- `tours/acropolis/focus-general.txt`: per stop notes for the prompt builder (not used by the website).
+- `tools/make_prompt.py`: builds the prompt to paste into an AI (Gemini) from a video pack. It works out each stop's time slot and word budget (voice speed 2.3 words a second, aim at 90 percent of the slot minus a 5 s margin, never above 97 percent). Run `python3 tools/make_prompt.py tours/acropolis/video.txt --for acropolis --title "..." --focus tours/acropolis/focus-general.txt > prompt.txt`. Needs `end:` in the pack.
 - `tools/split_tour.py`: one-off converter that made the split from the old single file (now removed).
 - The saved resume position is per tour (`prague-pos-<folder>/<script>` in localStorage); voice and speed settings are shared by all tours.
 
@@ -57,6 +60,9 @@ Kevin heard four samples (George, Emma, Heart, Michael). He said not to worry ab
 
 ## Known approximations in the Prague data
 Prague Castle (stop 17) and Panoramic views (18) are viewpoint guesses; "A short history" (4) and "Horse carriages" (5) sit on Old Town Square; Charles Bridge (11), The Vltava (12) and Národní Street (33) are interpolated points. Treat these as improvable.
+
+## Finding a video's length
+YouTube blocks this cloud machine for its watch page (error 429) and for a bare embed (error 153). What works: a tiny local page that embeds the video with the YouTube IFrame API, loaded in the pre-installed Chromium, then `player.getDuration()` in `onReady` (a later play error 150 is this machine, not the video; the Prague video gives the same). Prague measured 13768 s (3:49:28); its pack has no `end:` yet, so its last stop and the short tour note use the 150 s guess.
 
 ## Testing notes
 Playwright tests with a mock YouTube player and speech engine existed in an earlier workspace and are not in this repo. Real map tiles and routing can be checked on the live site or locally.

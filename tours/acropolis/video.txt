@@ -1,0 +1,27 @@
+video: WHl2fyeoRKo
+title: ACROPOLIS of Athens Walking Tour | Parthenon, GREECE City Walk with Captions [4K/60fps]
+channel: HP Walking Tours
+end: 0:47:05
+city: Αθήνα
+country: Ελλάδα
+district: Αθήνα
+lang: el
+farewell: Αντίο
+headline: Athens, the Acropolis, with a guide in your ear
+blurb: A walk from the Theatre of Dionysus up to the Parthenon and the views over Athens.
+
+; How an English computer voice should say the local words. The screen keeps the real spelling.
+; Format: say: "written" > "spoken". Earlier lines win, so put longer names before short ones.
+
+; Stops: time | English name | local name | area | lat,lng | how the point was found
+; end: is the video's total length (it was read from the player, 2825 seconds). It gives the last stop a real end time.
+
+== Before we set off
+# 0:00:00 | Welcome and preview | Καλώς ήρθατε | Αθήνα | 37.970586,23.727629 | osm
+== The walk up the Acropolis
+# 0:00:28 | Theatre of Dionysus | Θέατρο του Διονύσου | Ακρόπολη | 37.970586,23.727629 | osm
+# 0:01:56 | History of Athens and the Acropolis | Η ιστορία της Αθήνας | Αθήνα | 37.970703,23.726088 | derived
+# 0:08:39 | Odeon of Herodes Atticus | Ωδείο Ηρώδου Αττικού | Ακρόπολη | 37.970819,23.724546 | osm
+# 0:12:47 | Acropolis of Athens | Ακρόπολη Αθηνών | Ακρόπολη | 37.971635,23.724610 | osm
+# 0:18:17 | Parthenon | Παρθενώνας | Ακρόπολη | 37.971503,23.726618 | osm
+# 0:24:53 | Panoramic views of Athens | Θέα της Αθήνας | Ακρόπολη | 37.971453,23.727529 | approx
