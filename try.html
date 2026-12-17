@@ -12,7 +12,7 @@
 --bg:light-dark(#fff,#19181a);--ink:light-dark(#1b1a1d,#f0eeec);--dim:light-dark(#66616a,#a49ea7);--line:light-dark(#dddadf,#39363c);--card:light-dark(#f6f5f7,#232126);--link:light-dark(#17439b,#9dbbff)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:16px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-:focus-visible{outline:3px solid #7fa8ff;outline-offset:2px}
+:focus-visible{outline:3px solid light-dark(#17439b,#7fa8ff);outline-offset:2px}
 main{max-width:960px;margin:0 auto;padding:clamp(24px,5vw,56px) 20px 80px}
 a{color:var(--link)}
 .plate svg{width:1.1em;height:1.1em;flex:none;margin:-.1em 0 0 -.25em}
@@ -33,10 +33,17 @@ button:disabled{opacity:.5;cursor:default}
 .sum{display:flex;flex-wrap:wrap;gap:8px 22px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0}
 .sum b{font-weight:600}
 ul.issues{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-ul.issues li{padding:8px 12px;border-radius:6px;border-left:4px solid var(--line);background:var(--card);font-size:15px}
-ul.issues li.err{border-left-color:var(--red)}
-ul.issues li.warn{border-left-color:var(--amber)}
+ul.issues>li{padding:8px 12px;border-radius:6px;border-left:4px solid var(--line);background:var(--card);font-size:15px}
+ul.issues>li.err{border-left-color:var(--red)}
+ul.issues>li.warn{border-left-color:var(--amber)}
 ul.issues li b{font-weight:600}
+/* the kind of message in words, so it does not rest on the colour of the stripe */
+ul.issues .tag{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:1px 7px;border-radius:4px;margin-right:6px;border:1px solid var(--line);color:var(--dim);vertical-align:1px}
+ul.issues li.err .tag{background:var(--red);border-color:var(--red);color:#fff}
+ul.issues li.warn .tag{border-color:var(--amber);color:var(--amber)}
+ul.issues li details{margin:6px 0 0}
+ul.issues li details summary{cursor:pointer;color:var(--link);font-size:14px;width:max-content;max-width:100%}
+ul.issues li details ul{margin:6px 0 2px;padding-left:20px;font-size:14px;display:grid;gap:3px}
 details{margin-top:12px}
 details pre{white-space:pre-wrap;font-size:13px;background:var(--card);border-radius:6px;padding:10px 12px;max-height:240px;overflow:auto}
 .steps{padding-left:22px}
@@ -60,14 +67,15 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:4px}
 
   <h2>What I found</h2>
   <div id="sum" class="sum"><span class="dim">Paste a reply above.</span></div>
-  <ul class="issues" id="issues"></ul>
-  <details id="ignoredBox" hidden><summary id="ignoredSum"></summary><pre id="ignored"></pre></details>
 
   <div class="row">
     <button class="main" id="play" disabled>Play it with the video</button>
     <button id="copy" disabled>Copy the tidied script</button>
     <button id="dl" disabled>Download it as a file</button>
   </div>
+
+  <ul class="issues" id="issues"></ul>
+  <details id="ignoredBox" hidden><summary id="ignoredSum"></summary><pre id="ignored"></pre></details>
 
   <h2>The tidied script</h2>
   <textarea id="out" readonly spellcheck="false"></textarea>
@@ -151,7 +159,7 @@ function tidy(raw){
 
 /* ---------- check and build the file ---------- */
 function build(r,pack,end){
-  const issues=[],E=(t,m)=>issues.push(['err',t,m]),W=(t,m)=>issues.push(['warn',t,m]),N=(t,m)=>issues.push(['note',t,m]);
+  const issues=[],E=(t,m)=>issues.push(['err',t,m]),W=(t,m,g)=>issues.push(['warn',t,m,g]),N=(t,m,g)=>issues.push(['note',t,m,g]); // g: a group of look-alike messages that the page folds into one line
   const {head,items}=r,ps=items.filter(i=>i.k==='p'),stops=items.filter(i=>i.k==='stop');
   if(!ps.length)return {issues:[['err',null,'I found no passages (lines that start with a time followed by text).']],file:''};
   const city=(pack?.text.match(/^city:\s*(.+)$/m)||[])[1]||stops.map(s=>s.f[2]).find(Boolean)||'';
@@ -171,11 +179,14 @@ function build(r,pack,end){
     const gap=n?n.t-p.t:(end?end-p.t:null);
     if(gap!=null){
       if(need>gap*1.3)E(p.t,`This passage needs about ${Math.round(need)} seconds of speech but has ${gap}. Even with the voice sped up it falls behind by about ${Math.round(need/1.3-gap)} seconds. Shorten it by about ${Math.ceil((need-gap)*2.3)} words, or start the next passage later.`);
-      else if(need>gap)W(p.t,`A little long: about ${Math.round(need)} seconds of speech in ${gap}. The voice will speed up by about ${Math.round((need/gap-1)*100)} percent here.`);
-      else if(gap-need>120){quiet++;N(p.t,`After this passage the guide is quiet for about ${Math.round((gap-need)/60*10)/10} minutes.`)}
+      else if(need>gap){const pct=Math.max(1,Math.round((need/gap-1)*100));W(p.t,`A little long: about ${Math.round(need)} seconds of speech in ${gap}. The voice will speed up by about ${pct} percent here.`,{g:'long',pct})}
+      else if(n&&gap-need>120){quiet++;N(p.t,`After this passage the guide is quiet for about ${Math.round((gap-need)/60*10)/10} minutes.`,{g:'quiet'})}
     }
     if(w>250)W(p.t,`${w} words in one paragraph (the limit is 250). It works, but it is a long block to read.`);
   });
+  // after the last passage: the rest of the video is simply unscripted (a piece often covers only part of a video)
+  const lp=ps.at(-1),lastEnd=lp.t+speech(lp.s);
+  if(end&&end-lastEnd>120)N(null,`The script ends at ${clock(lp.t)} and the video runs on to ${clock(end)}, so the rest of the video plays without the guide.`);
   const anyStopAt=new Set(allStops.map(s=>s.t));
   // the file the site reads
   const out=[],seen=new Set();
@@ -213,12 +224,28 @@ function run(){
   const b=build(r,pack,end?toSec(end):null);RESULT={...b,id,pack,head:r.head};
   const st=b.stats,errs=b.issues.filter(i=>i[0]==='err').length,warns=b.issues.filter(i=>i[0]==='warn').length;
   const fixes=[r.notes.fixedTimes&&`${r.notes.fixedTimes} times rewritten as H:MM:SS`,r.notes.timeAlone&&`${r.notes.timeAlone} passages joined to the time on the line above`,r.notes.joined&&`${r.notes.joined} broken lines joined back into their paragraph`,r.notes.marks&&`${r.notes.marks} bold or code marks removed`,r.notes.headRepeat&&`${r.notes.headRepeat} repeated header lines dropped`].filter(Boolean);
-  $('sum').innerHTML=st?[`<span><b>${st.stops}</b> stops</span>`,`<span><b>${st.passages}</b> passages</span>`,`<span>covers <b>${clock(st.first)}</b> to <b>${clock(st.last)}</b></span>`,`<span>about <b>${Math.max(1,Math.round(st.talk/60))}</b> minute${Math.round(st.talk/60)>1?'s':''} of speech</span>`,`<span><b>${st.scenes}</b> scene lines</span>`,`<span><b>${st.say}</b> pronunciation lines</span>`,`<span><b style="color:${errs?'var(--red)':'inherit'}">${errs}</b> problems, <b>${warns}</b> warnings</span>`].join('')+(fixes.length?`<span class="dim" style="flex-basis:100%">Fixed by itself: ${fixes.join('; ')}.</span>`:'')+(!id?`<span style="flex-basis:100%;color:var(--red)">I could not find a YouTube link in the script. Paste it in box 2 to play it.</span>`:pack?`<span class="dim" style="flex-basis:100%">Video ${found&&FOUND===id?'link found in '+found.from+'; ':''}recognised as the site's "${esc(pack.folder)}" tour.</span>`:`<span class="dim" style="flex-basis:100%">This video has no folder on the site yet. It will still play here.</span>`):'';
-  $('issues').innerHTML=b.issues.map(([k,t,m])=>`<li class="${k}">${t!=null?`<b>${clock(t)}</b> `:''}${esc(m)}</li>`).join('');
+  $('sum').innerHTML=st?[`<span><b>${st.stops}</b> stops</span>`,`<span><b>${st.passages}</b> passages</span>`,`<span>covers <b>${clock(st.first)}</b> to <b>${clock(st.last)}</b></span>`,`<span>about <b>${Math.max(1,Math.round(st.talk/60))}</b> minute${Math.round(st.talk/60)>1?'s':''} of speech</span>`,`<span><b>${st.scenes}</b> scene lines</span>`,`<span><b>${st.say}</b> pronunciation lines</span>`,`<span><b style="color:${errs?'var(--red)':'inherit'}">${errs}</b> problem${errs===1?"":"s"}, <b>${warns}</b> warning${warns===1?"":"s"}</span>`].join('')+(fixes.length?`<span class="dim" style="flex-basis:100%">Fixed by itself: ${fixes.join('; ')}.</span>`:'')+(!id?`<span style="flex-basis:100%;color:var(--red)">I could not find a YouTube link in the script. Paste it in box 2 to play it.</span>`:pack?`<span class="dim" style="flex-basis:100%">Video ${found&&FOUND===id?'link found in '+found.from+'; ':''}recognised as the site's "${esc(pack.folder)}" tour.</span>`:`<span class="dim" style="flex-basis:100%">This video has no folder on the site yet. It will still play here.</span>`):'';
+  $('issues').innerHTML=issueList(b.issues);
   $('ignoredBox').hidden=!r.ignored.length;$('ignoredSum').textContent=`${r.ignored.length} lines I ignored, because they are not part of the script (open to check)`;$('ignored').textContent=r.ignored.join('\n');
   $('out').value=b.file;
   $('play').disabled=!b.file||!id;$('copy').disabled=$('dl').disabled=!b.file;
   publishHelp();
+}
+/* the messages: problems first, then warnings, then notes; three or more look-alike messages fold into one line */
+const TAG={err:'Problem',warn:'Warning',note:'Note'},RANK={err:0,warn:1,note:2};
+const line=([,t,m])=>`${t!=null?`<b>${clock(t)}</b> `:''}${esc(m)}`;
+function issueList(list){
+  const rows=[],groups={};
+  list.forEach((it,i)=>{const g=it[3]?.g;if(g)(groups[g]??=[]).push(it);else rows.push({k:it[0],at:i,html:line(it)})});
+  for(const [g,items] of Object.entries(groups)){
+    if(items.length<3){for(const it of items)rows.push({k:it[0],at:list.indexOf(it),html:line(it)});continue}
+    const p=items.map(i=>i[3].pct),head=g==='long'
+      ?`${items.length} passages are a little long. The voice speeds up by ${Math.min(...p)} to ${Math.max(...p)} percent there, so nothing falls behind.`
+      :`${items.length} times the guide is quiet for more than 2 minutes.`;
+    rows.push({k:items[0][0],at:list.indexOf(items[0]),html:`${esc(head)}<details><summary>Show which</summary><ul>${items.map(i=>`<li>${line(i)}</li>`).join('')}</ul></details>`});
+  }
+  rows.sort((a,b)=>RANK[a.k]-RANK[b.k]||a.at-b.at);
+  return rows.map(r=>`<li class="${r.k}"><span class="tag">${TAG[r.k]}</span>${r.html}</li>`).join('');
 }
 const fileName=()=>(RESULT?.head.label||RESULT?.head.for||'script').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'script';
 function publishHelp(){

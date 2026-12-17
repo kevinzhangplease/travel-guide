@@ -20,7 +20,9 @@ html,body{height:100%;margin:0}
 body{font:15px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #7fa8ff;outline-offset:2px}
+:focus-visible{outline:3px solid light-dark(#17439b,#7fa8ff);outline-offset:2px}
+.stage :focus-visible{outline-color:#7fa8ff}
+.stage .set :focus-visible{outline-color:light-dark(#17439b,#7fa8ff)}
 [hidden]{display:none!important}
 main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,33vw,540px)}
 
@@ -34,12 +36,13 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
 .cover{position:absolute;inset:0;background:#17439b;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:clamp(6px,1.4vw,16px);padding:clamp(14px,4%,44px)}
 .cover svg{position:absolute;left:0;bottom:0;width:100%;height:56%}
 .cover>*:not(svg){position:relative}
-.cover h1{font:600 clamp(26px,4.2vw,58px)/1 Yrsa,Georgia,serif;margin:0;max-width:14ch;color:#fff}
+.cover h1{font:600 clamp(26px,4.2vw,58px)/1 Yrsa,Georgia,serif;margin:0;max-width:14ch;color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden;flex:none}
 .cover p{margin:0;max-width:44ch;color:#dfe8fb;font-size:clamp(13px,1.1vw,16px)}
 .go{display:flex;flex-wrap:wrap;gap:10px}
 .go button{min-height:46px;padding:0 22px;border-radius:5px;border:0;font-weight:600;background:#fff;color:#12336f}
 .go button+button,.go a{background:#0f2f70;color:#fff}
 .go a{display:flex;align-items:center;min-height:46px;padding:0 22px;border-radius:5px;font-weight:600;text-decoration:none}
+.go button:disabled{opacity:.75;cursor:progress}
 
 .now{display:flex;align-items:stretch;gap:10px}
 .plate{border-radius:7px;padding:4px;color:#fff;box-shadow:0 2px 5px #0007;flex:none}
@@ -62,6 +65,16 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
 .bar button,.bar summary{min-height:44px;padding:0 15px;border:1px solid #59545d;border-radius:5px;background:var(--stage2);color:var(--on);font-weight:500;display:flex;align-items:center;list-style:none;cursor:pointer}
 .bar button:hover,.bar summary:hover{border-color:#a49ea7}
 .bar button.main{background:#fff;color:#1b1a1d;border-color:#fff;min-width:92px;justify-content:center}
+.bar button:disabled{opacity:.45;cursor:default}
+.bar button:disabled:hover{border-color:#59545d}.bar button.main:disabled:hover{border-color:#fff}
+.bar .lbl-s,.bar .ico,.set .done{display:none}
+.bar .ico{width:22px;height:22px;flex:none}
+/* the guide voice switch: the knob sits right and the track fills blue when the voice is on */
+#mute{gap:10px}
+#mute .sw{position:relative;width:36px;height:22px;border-radius:11px;border:2px solid #8d8792;flex:none;transition:background .15s,border-color .15s}
+#mute .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#8d8792;transition:transform .15s,background .15s}
+#mute[aria-checked=true] .sw{background:#5b8def;border-color:#5b8def}
+#mute[aria-checked=true] .sw::after{transform:translateX(14px);background:#fff}
 .bar summary::-webkit-details-marker{display:none}
 .bar details{position:relative;margin-left:auto}
 .set{position:absolute;right:0;bottom:52px;z-index:5;width:min(340px,86vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:16px;box-shadow:0 12px 40px #0008}
@@ -93,7 +106,9 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
 #state{margin:0;color:var(--dim);font-size:14px;min-height:21px;display:flex;gap:9px;align-items:center}
 #state::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dim);flex:none}
 #state.talk{color:var(--ink)}#state.talk::before{background:var(--red)}
-#script{flex:1;overflow-y:auto;padding:6px 22px 45vh;overscroll-behavior:contain;position:relative}
+#script{flex:1;overflow-y:auto;padding:6px 22px 0;overscroll-behavior:contain;position:relative}
+/* room under the last words so they can scroll up to the reading line (a spacer, not padding, so the box never grows past the screen) */
+#script::after{content:"";display:block;height:45vh}
 #script h2{font:600 15px/1.4 "Libre Franklin",sans-serif;color:var(--dim);margin:30px 0 0}
 .stop h3{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font:600 26px/1.08 Yrsa,Georgia,serif;margin:34px 0 6px;padding-top:4px}
 .stop h3 em{font:600 18px/1 Yrsa,serif;background:var(--blue);color:#fff;border-radius:4px;padding:7px 8px 3px;min-width:34px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--blue),inset 0 0 0 2.5px #fff}
@@ -108,6 +123,13 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
 .credit{font:400 14px/1.5 "Libre Franklin",sans-serif;color:var(--dim);margin-top:44px;border-top:1px solid var(--line);padding-top:16px}
 .credit a{color:var(--link)}
 #oops{position:absolute;inset:0;background:#211f22;color:#fff;display:grid;place-content:center;text-align:center;padding:24px;gap:10px}#oops a{color:#9dbbff}
+#oops strong{font:600 clamp(22px,2.6vw,32px)/1.1 Yrsa,Georgia,serif}
+/* a tour that could not be loaded: only the message and the way home are left */
+.broken main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+.broken .under,.broken .guide{display:none}
+.broken .stage{justify-content:flex-start;gap:clamp(16px,12vh,120px)}
+.broken .screen{width:min(100% - 24px,620px);aspect-ratio:auto;min-height:240px;border-radius:8px}
+.broken #oops{background:#17439b}.broken #oops a{color:#fff}
 
 @media(max-width:899px){
  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
@@ -115,12 +137,26 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
  .home{margin:8px 0 0 12px;font-size:13px}.home svg{width:24px;height:24px}
  .screen{width:min(100%,calc(46dvh*16/9));border-radius:0}.under{width:100%;padding:0 12px;gap:8px}
  .next,.route{display:none}
- .plate>span{padding:4px 11px 1px}.plate small{font-size:13px}.plate b{font-size:19px}
- .bar button,.bar summary{padding:0 12px}.bar .big{display:none}
- .set{bottom:auto;top:52px}
- .guide{border-left:0}.top{padding:8px 16px}#script{padding:0 16px 40vh}.stop h3{font-size:24px;margin-top:26px}
+ /* one row of short buttons, so the script keeps more of the screen */
+ .bar{flex-wrap:nowrap;gap:6px}
+ .bar button,.bar summary{padding:0 8px;font-size:14.5px;flex:1 1 auto;justify-content:center;white-space:nowrap}
+ .bar button.main{min-width:0;flex-grow:1.4}
+ .bar .big,.bar .lbl-l{display:none}.bar .lbl-s{display:inline}.bar .ico{display:block}
+ #mute{gap:7px}#mute .sw{width:30px;height:18px}#mute .sw::after{width:10px;height:10px}#mute[aria-checked=true] .sw::after{transform:translateX(12px)}
+ .bar details{margin-left:0;flex:none}.bar summary{width:48px;padding:0}
+ /* the settings open as a sheet from the bottom of the screen, with a dimmed page behind it */
+ .bar details[open] summary::before{content:"";position:fixed;inset:0;background:#000a;z-index:999;cursor:default}
+ .set{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;z-index:1000;border-radius:14px 14px 0 0;border-width:1px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));animation:sheet .22s ease-out}
+ .set .done{display:block;min-height:46px;border:0;border-radius:6px;background:var(--blue);color:#fff;font-weight:600}
+ .plate>span{padding:3px 10px 1px}.plate small{font-size:11.5px;line-height:1.15}.plate b{font-size:17px}
+ .plate.r{min-width:0}.plate.r>span{min-width:0}.plate.r b,.plate.r small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .guide{border-left:0}.top{padding:8px 16px}#script{padding:0 16px}#script::after{height:40vh}.stop h3{font-size:24px;margin-top:26px}
  .cover p{display:none}
+ .cover h1{font-size:clamp(20px,5.6vw,26px);line-height:1.05;-webkit-line-clamp:3;line-clamp:3;max-width:none}
+ .go{gap:8px}.go button,.go a{min-height:44px;padding:0 16px}
 }
+@media(max-width:340px){.bar{gap:4px}}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}}
 @media(max-width:899px) and (orientation:landscape) and (max-height:500px){main{grid-template-columns:56% 1fr;grid-template-rows:none}.screen{width:100%}.now{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
@@ -153,17 +189,18 @@ main{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,
     <div class="route" id="route" aria-label="Stops along the walk"></div>
     <div class="bar">
       <button class="main" id="play" disabled>Play</button>
-      <button id="again">Say that again</button>
-      <button id="skip">Next story</button>
-      <button id="mute" aria-pressed="false">Guide on</button>
+      <button id="again" aria-label="Say that again"><span class="lbl-l">Say that again</span><span class="lbl-s">Again</span></button>
+      <button id="skip" aria-label="Next story"><span class="lbl-l">Next story</span><span class="lbl-s">Next</span></button>
+      <button id="mute" role="switch" aria-checked="true" aria-label="Guide voice"><span class="lbl-l">Guide voice</span><span class="lbl-s">Guide</span><i class="sw" aria-hidden="true"></i></button>
       <button id="full" class="big">Full screen</button>
-      <details id="opts"><summary>Voice and sound</summary>
+      <details id="opts"><summary aria-label="Voice and sound"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="lbl-l">Voice and sound</span></summary>
         <div class="set">
           <label>Guide's voice<select id="voice"></select></label>
           <label>Talking speed<input type="range" id="rate" min="0.8" max="1.3" step="0.05"></label>
           <label>Street sounds<input type="range" id="street" min="0" max="100" step="5"><span>They get quieter while the guide is talking.</span></label>
           <label class="c"><input type="checkbox" id="short"><div>Short tour<br><span>Jumps from story to story and skips the quiet walking. <b id="shortnote"></b></span></div></label>
           <a href="./" class="more">More tours</a>
+          <button type="button" class="done" id="done">Done</button>
         </div>
       </details>
     </div>
@@ -448,7 +485,7 @@ $('play').onclick=()=>{if(!started)begin(0);else playing?player.pauseVideo():pla
 const go=t=>{if(!ready)return;started?seek(t):begin(t)};
 $('again').onclick=()=>{if(started&&cur>=0){seek(cues[cur].t)}else go(0)};
 $('skip').onclick=()=>{const n=cues[cueAt(now())+1];if(n)go(n.t)};
-$('mute').onclick=()=>{guideOn=!guideOn;$('mute').textContent=guideOn?'Guide on':'Guide muted';$('mute').setAttribute('aria-pressed',!guideOn);const s=sen,t=talking;hush();if(t&&playing)speakFrom(s)};
+$('mute').onclick=()=>{guideOn=!guideOn;$('mute').setAttribute('aria-checked',guideOn);$('mute').title=guideOn?'The guide is speaking (M to mute)':'The guide is muted (M to turn on)';const s=sen,t=talking;hush();if(t&&playing)speakFrom(s)};
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 $('jump').onchange=e=>go(stops[e.target.value].t);
 $('route').onclick=e=>{const b=e.target.closest('button');if(b)go(stops[b.dataset.i].t)};
@@ -460,6 +497,7 @@ $('rate').onchange=e=>{rate=+e.target.value;store.set('rate',rate);sample()};
 $('street').oninput=e=>{street=+e.target.value;store.set('street',street)};
 $('short').onchange=e=>{short=e.target.checked;store.set('short',short)};
 document.addEventListener('click',e=>{if(!$('opts').contains(e.target))$('opts').open=false});
+$('done').onclick=()=>{$('opts').open=false;$('opts').querySelector('summary').focus()};
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')$('opts').open=false;
   if(e.target.closest('select,input,button,summary')||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -487,7 +525,13 @@ async function scriptChooser(){ // every script listed in tours/index.txt for th
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>oops();document.head.append(s);
   setInterval(tick,200);
   if(!PREVIEW)scriptChooser().catch(()=>{});else{$('all').href='try.html';$('all').textContent='Back to the script page'}
-}).catch(why=>{$('cover').hidden=true;$('script').innerHTML=why===1?'<p>That tour is not in the list or its files are missing. <a href="./">See all tours</a>.</p>':location.protocol==='file:'?'<p>This page only works once it is online, because YouTube will not play inside a file opened from your computer. Drop the zip on vercel.com/drop and open the link it gives you.</p>':'<p>The guide script could not be loaded. Please reload the page.</p>'});
+}).catch(why=>{ // nothing to play: say so in the middle of the page and hide the controls that would do nothing
+  const [head,more]=why===1?(PREVIEW?["There's no script to preview",'Paste a script on the <a href="try.html">Try a script</a> page first, then press "Play it with the video".']:["That tour couldn't be found",'It may have been renamed or taken off the site. <a href="./">See all tours</a>.'])
+   :location.protocol==='file:'?['This page only works once it is online','YouTube will not play inside a file opened from your computer. Drop the zip on vercel.com/drop and open the link it gives you.']
+   :["The guide script couldn't be loaded",'Check your internet connection, then <a href="">reload the page</a>.'];
+  document.body.classList.add('broken');$('cover').hidden=true;$('oops').hidden=false;
+  $('oops').innerHTML=`<strong>${head}</strong><span>${more}</span>`;
+});
 }
 </script>
 </body>
